@@ -208,7 +208,8 @@ async function copyFilterLink() {
   const keyword = params.get('keyword') ?? '';
   const runsOn = params.get('runsOn') ?? '';
   const analyses = params.get('analyses') ?? '';
-      const sort = params.get('sort') ?? (search.trim() ? 'relevance' : 'name-asc');
+  const sort = params.get('sort') ?? (search.trim() ? 'relevance' : 'name-asc');
+  const showVerificationDates = sort === 'verified-newest' || sort === 'verified-oldest';
 
   const activeFilters = [
     {key: 'q', label: 'Search', value: search},
@@ -486,10 +487,10 @@ async function copyFilterLink() {
               <option value="name-asc">Name (A–Z)</option>
               <option value="name-desc">Name (Z–A)</option>
               <option value="verified-newest">
-                Recently verified (newest first)
+                Last verified (newest first)
               </option>
               <option value="verified-oldest">
-                Recently verified (oldest first)
+                Last verified (oldest first)
               </option>
               <option value="type-asc">Resource type (A–Z)</option>
             </select>
@@ -772,6 +773,16 @@ async function copyFilterLink() {
                     <p className="dfir-card-platforms">
                       <strong>Analyses:</strong>{' '}
                       {resource.analyses.join(' · ')}
+                    </p>
+                  )}
+                  {showVerificationDates && (
+                    <p className="dfir-card-platforms">
+                      <strong>Last verified:</strong>{' '}
+                      {resource.last_verified ? (
+                        <time dateTime={resource.last_verified}>{resource.last_verified}</time>
+                      ) : (
+                        'Not verified'
+                      )}
                     </p>
                   )}
 <label

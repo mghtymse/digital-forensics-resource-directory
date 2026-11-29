@@ -237,6 +237,45 @@ test('search defaults to relevance and supports alphabetical sorting', async ({p
   await expect(searchBox).toHaveValue('');
   await expect(sortSelect).toHaveValue('name-asc');
 });
+test('verification date sorts show the dates in order and match resource details', async ({page}) => {
+  await page.goto('resources');
+
+  const cards = page.locator('.dfir-resource-card');
+  const labels = cards.getByText('Last verified:', {exact: true});
+  const dates = cards.locator('time');
+  const sort = page.getByRole('combobox', {name: 'Sort resources by'});
+  await expect(labels).toHaveCount(0);
+
+  await sort.selectOption({label: 'Last verified (newest first)'});
+  await expect(labels).toHaveCount(resourceData.length);
+  const newestFirst = await dates.allTextContents();
+  expect(newestFirst.length).toBeGreaterThan(1);
+  expect(newestFirst).toEqual([...newestFirst].sort().reverse());
+
+  await sort.selectOption({label: 'Last verified (oldest first)'});
+  await expect(page).toHaveURL(/sort=verified-oldest/);
+  const oldestFirst = await dates.allTextContents();
+  expect(oldestFirst).toEqual([...newestFirst].reverse());
+
+  for (const name of ['Autopsy', 'PECmd']) {
+    const link = page.getByRole('link', {name, exact: true});
+    const card = cards.filter({has: link});
+    const date = card.locator('time');
+    await expect(date).toBeVisible();
+    const displayedDate = await date.innerText();
+    await link.click();
+    const verificationRow = page.getByRole('row').filter({
+      has: page.getByRole('rowheader', {name: 'Last Verified', exact: true}),
+    });
+    await expect(verificationRow.getByRole('cell')).toHaveText(displayedDate);
+    await page.getByRole('link', {name: /Back to Browse Resources/}).click();
+    await expect(sort).toHaveValue('verified-oldest');
+  }
+
+  await sort.selectOption('name-asc');
+  await expect(labels).toHaveCount(0);
+});
+
 test('resource detail pages display valid related resources', async ({page}) => {
   await page.goto('resource/autopsy');
 
