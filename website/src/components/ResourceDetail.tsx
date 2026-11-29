@@ -137,14 +137,11 @@ export default function ResourceDetail({
     (type) => softwareTypes.has(type)
   );
 
-  const showCommercialUse =
-    isSoftware || resource.pricing?.commercial_use != null;
-
   const showOpenSource =
     isSoftware || resource.open_source != null;
 
-  const showLicence =
-    isSoftware || Boolean(resource.licence?.trim());
+  const licence = resource.licence?.trim();
+  const commercialUse = resource.pricing?.commercial_use;
 
   return (
 
@@ -181,7 +178,27 @@ export default function ResourceDetail({
           )}
         </div>
 
-        
+        <section className="margin-bottom--lg" aria-labelledby="pricing-usage-heading">
+          <h2 id="pricing-usage-heading">Pricing and usage terms</h2>
+          <p>Pricing describes the cost of access. Check the licence and commercial-use terms for permissions.</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Pricing</th>
+                <td>{resource.pricing?.model || 'Unknown'}</td>
+              </tr>
+              <tr>
+                <th scope="row">Licence</th>
+                <td>{!licence || licence === 'Not specified' ? 'Not recorded' : licence}</td>
+              </tr>
+              <tr>
+                <th scope="row">Commercial Use</th>
+                <td>{commercialUse == null ? 'Not recorded' : yesNoUnknown(commercialUse)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
 <InformationSection
   title="Resource Type"
   items={resource.type}
@@ -227,31 +244,10 @@ export default function ResourceDetail({
       <td>{resource.author || 'Unknown'}</td>
     </tr>
 
-    <tr>
-      <th scope="row">Pricing</th>
-      <td>{resource.pricing?.model || 'Unknown'}</td>
-    </tr>
-
-    {showCommercialUse && (
-      <tr>
-        <th scope="row">Commercial Use</th>
-        <td>
-          {yesNoUnknown(resource.pricing?.commercial_use)}
-        </td>
-      </tr>
-    )}
-
     {showOpenSource && (
       <tr>
         <th scope="row">Open Source</th>
         <td>{yesNoUnknown(resource.open_source)}</td>
-      </tr>
-    )}
-
-    {showLicence && (
-      <tr>
-        <th scope="row">Licence</th>
-        <td>{resource.licence || 'Not specified'}</td>
       </tr>
     )}
 

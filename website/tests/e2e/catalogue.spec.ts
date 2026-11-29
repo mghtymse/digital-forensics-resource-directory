@@ -276,6 +276,29 @@ test('verification date sorts show the dates in order and match resource details
   await expect(labels).toHaveCount(0);
 });
 
+test('resource details show access pricing and recorded usage terms near the top', async ({page}) => {
+  const heading = page.getByRole('heading', {level: 2}).first();
+  const terms = page.getByRole('region', {name: 'Pricing and usage terms'});
+
+  for (const {id, licence, commercialUse} of [
+    {id: 'autopsy', licence: 'Apache-2.0', commercialUse: 'Yes'},
+    {id: 'forensically', licence: 'Not recorded', commercialUse: 'Not recorded'},
+    {id: 'm57-patents-scenario', licence: 'Not recorded', commercialUse: 'Not recorded'},
+  ]) {
+    await page.goto(`resource/${id}`);
+    await expect(heading).toHaveText('Pricing and usage terms');
+    await expect(terms.getByText('Pricing describes the cost of access.', {exact: false})).toBeVisible();
+
+    for (const [label, value] of [['Pricing', 'Free'], ['Licence', licence], ['Commercial Use', commercialUse]]) {
+      const rowHeader = page.getByRole('rowheader', {name: label, exact: true});
+      await expect(rowHeader).toHaveCount(1);
+      await expect(terms.getByRole('row').filter({has: rowHeader}).getByRole('cell')).toHaveText(value);
+    }
+  }
+
+  await expect(page.getByRole('rowheader', {name: 'Open Source', exact: true})).toHaveCount(0);
+});
+
 test('resource detail pages display valid related resources', async ({page}) => {
   await page.goto('resource/autopsy');
 
