@@ -4,6 +4,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const repositoryUrl = 'https://github.com/mghtymse/digital-forensics-resource-directory';
+const suggestResourceUrl = `${repositoryUrl}/issues/new?template=resource-suggestion.yml`;
+
 const config: Config = {
   title: 'Digital Forensics Resource Directory',
   tagline: 'Explore the DFIR Universe',
@@ -88,7 +91,7 @@ navbar: {
 
 {
   label: 'Suggest a Resource',
-  href: 'https://github.com/mghtymse/digital-forensics-resource-directory/issues/new?template=resource-suggestion.yml',
+  href: suggestResourceUrl,
   position: 'right',
   target: '_blank',
   rel: 'noopener noreferrer',
@@ -109,47 +112,9 @@ navbar: {
     footer: {
       style: 'dark',
       links: [
-        {
-          title: 'Docs',
-          items: [
-            {
-              label: 'Tutorial',
-              to: '/docs/intro',
-            },
-          ],
-        },
-        {
-          title: 'Community',
-          items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
-            },
-          ],
-        },
+        {label: 'GitHub Repository', href: repositoryUrl},
+        {label: 'Suggest a Resource', href: suggestResourceUrl},
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
