@@ -220,7 +220,7 @@ async function copyFilterLink() {
     {key: 'analyses', label: 'Analyses', value: analyses},
   ].filter((filter) => filter.value !== '');
 
-  function updateUrlFilter(key: string, value: string, replace = false) {
+  function searchWithFilter(key: string, value: string) {
     const nextParams = new URLSearchParams(location.search);
     if (value) {
       nextParams.set(key, value);
@@ -229,9 +229,13 @@ async function copyFilterLink() {
     }
 
     const query = nextParams.toString();
+    return query ? `?${query}` : '';
+  }
+
+  function updateUrlFilter(key: string, value: string, replace = false) {
     const destination = {
       pathname: location.pathname,
-      search: query ? `?${query}` : '',
+      search: searchWithFilter(key, value),
     };
 
     if (replace) {
@@ -371,7 +375,7 @@ async function copyFilterLink() {
             padding: '1.5rem',
             border: '1px solid var(--ifm-color-emphasis-300)',
             borderRadius: '12px',
-            marginBottom: '2rem',
+            marginBottom: '1rem',
           }}
         >
           <label style={{display: 'block', marginBottom: '1rem'}}>
@@ -467,7 +471,7 @@ async function copyFilterLink() {
               onChange={(event) =>
                 updateUrlFilter(
                   'sort',
-                  event.target.value === 'name-asc'
+                  event.target.value === 'name-asc' && !search.trim()
                     ? ''
                     : event.target.value
                 )
@@ -499,6 +503,55 @@ async function copyFilterLink() {
             Clear Filters
           </button>
         </div>
+        <p aria-hidden="true">
+          <strong>{resultSummary}</strong>
+        </p>
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          style={{
+            position: 'absolute',
+            insetInlineStart: '-10000px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <span key={announcedResultSummary}>{announcedResultSummary}</span>
+        </div>
+
+        {activeFilters.length > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: '0.5rem',
+              marginBottom: '1rem',
+            }}
+          >
+            <strong>Active filters:</strong>
+
+            {activeFilters.map((filter) => (
+              <button
+                key={filter.key}
+                type="button"
+                className="button button--secondary button--sm"
+                onClick={(event) => {
+                  if (event.detail === 0) {
+                    filterToFocus.current = filter.key;
+                  }
+                  updateUrlFilter(filter.key, '');
+                }}
+                aria-label={`Remove ${filter.label}: ${filter.value}`}
+                title={`Remove ${filter.label} filter`}
+              >
+                {filter.label}: {filter.value} ×
+              </button>
+            ))}
+          </div>
+        )}
+
+
         <section
   aria-label="Saved searches"
   style={{
@@ -647,53 +700,6 @@ async function copyFilterLink() {
     </button>
   </section>
 )}
-        {activeFilters.length > 0 && (
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '0.5rem',
-              marginBottom: '1rem',
-            }}
-          >
-            <strong>Active filters:</strong>
-
-            {activeFilters.map((filter) => (
-              <button
-                key={filter.key}
-                type="button"
-                className="button button--secondary button--sm"
-                onClick={(event) => {
-                  if (event.detail === 0) {
-                    filterToFocus.current = filter.key;
-                  }
-                  updateUrlFilter(filter.key, '');
-                }}
-                aria-label={`Remove ${filter.label}: ${filter.value}`}
-                title={`Remove ${filter.label} filter`}
-              >
-                {filter.label}: {filter.value} ×
-              </button>
-            ))}
-          </div>
-        )}
-
-        <p aria-hidden="true">
-          <strong>{resultSummary}</strong>
-        </p>
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          style={{
-            position: 'absolute',
-            insetInlineStart: '-10000px',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          <span key={announcedResultSummary}>{announcedResultSummary}</span>
-        </div>
 
         <div className="row">
           {sortedResults.map((resource) => (
@@ -727,9 +733,9 @@ async function copyFilterLink() {
                   {(resource.domains ?? []).slice(0, 3).map((item) => (
                     <Link
                       key={item}
-                      to={`/resources?domain=${encodeURIComponent(item)}`}
+                      to={`/resources${searchWithFilter('domain', item)}`}
                       className="dfir-resource-chip dfir-resource-chip--link"
-                      title={`Browse all ${item} resources`}
+                      title={`Filter by ${item}`}
                     >
                       {item}
                     </Link>
