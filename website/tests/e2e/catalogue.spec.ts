@@ -312,10 +312,10 @@ test('resource details distinguish maintenance status from the directory review 
     )).toBeVisible();
 
     const maintenance = details.getByRole('row').filter({
-      has: details.getByRole('rowheader', {name: 'Maintenance Status', exact: true}),
+      has: page.getByRole('rowheader', {name: 'Maintenance Status', exact: true}),
     });
     const verification = details.getByRole('row').filter({
-      has: details.getByRole('rowheader', {name: 'Last Verified', exact: true}),
+      has: page.getByRole('rowheader', {name: 'Last Verified', exact: true}),
     });
     await expect(maintenance.getByRole('cell')).toHaveText(status);
     await expect(verification.getByRole('cell')).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
