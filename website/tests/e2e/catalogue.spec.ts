@@ -359,6 +359,27 @@ test('resource detail pages display valid related resources', async ({page}) => 
     })
   ).toBeVisible();
 });
+test('related resources name a shared artefact or forensic domain', async ({page}) => {
+  const related = page.getByRole('region', {name: 'Related Resources'});
+
+  for (const {id, name, reason} of [
+    {id: 'volatility-3', name: 'MemProcFS', reason: 'Shared artefact · Memory Dumps'},
+    {
+      id: 'volatility-3',
+      name: 'Digital Forensics Tool Testing Images (DFTT)',
+      reason: 'Shared artefact · Memory Dumps',
+    },
+    {id: 'dftt-images', name: 'TestDisk', reason: 'Shared artefact · Partition Tables'},
+    {id: 'amcacheparser', name: 'JLECmd', reason: 'Shared forensic domain · Windows Forensics'},
+  ]) {
+    await page.goto(`resource/${id}`);
+    const card = related.locator('.card').filter({
+      has: page.getByRole('heading', {name, exact: true}),
+    });
+    await expect(card.getByText(reason, {exact: true})).toBeVisible();
+  }
+});
+
 test('resources can be selected and compared', async ({page}) => {
   await page.goto('resources');
 

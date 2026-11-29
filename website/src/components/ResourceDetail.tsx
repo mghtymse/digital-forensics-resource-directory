@@ -74,25 +74,26 @@ function yesNoUnknown(value?: boolean | null) {
   if (value === false) return 'No';
   return 'Unknown';
 }
-// Score how closely two resources are related.
-function relatedResourceScore(
-  current: Resource,
-  candidate: Resource
-): number {
+// Use the same shared metadata for ranking and for the explanation.
+function relatedResourceMatch(current: Resource, candidate: Resource) {
   const fields: {
     key: 'artefacts' | 'domains' | 'keywords' |
          'analyses' | 'runs_on' | 'type';
     weight: number;
+    label: string;
   }[] = [
-    {key: 'artefacts', weight: 5},
-    {key: 'domains', weight: 4},
-    {key: 'keywords', weight: 3},
-    {key: 'analyses', weight: 2},
-    {key: 'runs_on', weight: 1},
-    {key: 'type', weight: 1},
+    {key: 'artefacts', weight: 5, label: 'Shared artefact'},
+    {key: 'domains', weight: 4, label: 'Shared forensic domain'},
+    {key: 'keywords', weight: 3, label: 'Shared keyword'},
+    {key: 'analyses', weight: 2, label: 'Shared analysis platform'},
+    {key: 'runs_on', weight: 1, label: 'Shared host platform'},
+    {key: 'type', weight: 1, label: 'Shared resource type'},
   ];
 
-  return fields.reduce((score, {key, weight}) => {
+  let score = 0;
+  let reason = '';
+
+  for (const {key, weight, label} of fields) {
     const currentValues = new Set(
       (current[key] ?? []).map((value) => value.toLowerCase())
     );
@@ -101,8 +102,13 @@ function relatedResourceScore(
       (value) => currentValues.has(value.toLowerCase())
     );
 
-    return score + matches.length * weight;
-  }, 0);
+    score += matches.length * weight;
+    if (!reason && matches.length > 0) {
+      reason = `${label} · ${matches[0]}`;
+    }
+  }
+
+  return {score, reason};
 }
 
 export default function ResourceDetail({
@@ -115,7 +121,7 @@ export default function ResourceDetail({
     .filter((candidate) => candidate.id !== resource.id)
     .map((candidate) => ({
       resource: candidate,
-      score: relatedResourceScore(resource, candidate),
+      ...relatedResourceMatch(resource, candidate),
     }))
     .filter(({score}) => score > 0)
     .sort(
@@ -275,13 +281,8 @@ export default function ResourceDetail({
               Related Resources
             </h2>
 
-            <p>
-              Explore other resources with similar forensic
-              domains, artefacts, platforms or keywords.
-            </p>
-
             <div className="row">
-              {relatedResources.map(({resource: related}) => (
+              {relatedResources.map(({resource: related, reason}) => (
                 <div
                   key={related.id}
                   className="col col--6 margin-bottom--md"
@@ -294,6 +295,7 @@ export default function ResourceDetail({
                         </Link>
                       </h3>
 
+                      <p>{reason}</p>
                       <p>{related.description}</p>
 
                       <Link to={`/resource/${related.id}`}>
