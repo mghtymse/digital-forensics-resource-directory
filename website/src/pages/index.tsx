@@ -88,6 +88,7 @@ function handleSearch(event: React.FormEvent<HTMLFormElement>) {
               <input
                 id="homepage-resource-search"
                 aria-label="Search digital forensics resources"
+                aria-describedby="homepage-resource-search-hint"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -103,6 +104,9 @@ function handleSearch(event: React.FormEvent<HTMLFormElement>) {
               <button className="button button--primary" type="submit">
                 Search Resources
               </button>
+              <p id="homepage-resource-search-hint" style={{width: '100%', margin: 0}}>
+                Try Autopsy or Prefetch.
+              </p>
             </form>
             <div
   style={{
@@ -164,7 +168,9 @@ function handleSearch(event: React.FormEvent<HTMLFormElement>) {
           )}
 
           <p style={{textAlign: 'center'}}>
-            <Link to="/resources">Browse all resources and domains →</Link>
+            <Link to="/resources">Browse resources by domain</Link>
+            <br />
+            Use the Forensic Domain filter to choose any domain.
           </p>
         </section>
       </main>
