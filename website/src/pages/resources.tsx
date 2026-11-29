@@ -757,18 +757,23 @@ async function copyFilterLink() {
                 </div>
 
                 <div className="dfir-card-bottom">
-                  
-{(resource.runs_on?.length ?? 0) > 0 ? (
-  <p className="dfir-card-platforms">
-    <strong>Runs on:</strong>{' '}
-    {resource.runs_on!.join(' · ')}
-  </p>
-) : resource.author ? (
-  <p className="dfir-card-platforms">
-    <strong>Creator:</strong>{' '}
-    {resource.author}
-  </p>
-) : null}
+                  {resource.runs_on && resource.runs_on.length > 0 ? (
+                    <p className="dfir-card-platforms">
+                      <strong>Runs on:</strong>{' '}
+                      {resource.runs_on.join(' · ')}
+                    </p>
+                  ) : resource.author ? (
+                    <p className="dfir-card-platforms">
+                      <strong>Creator:</strong>{' '}
+                      {resource.author}
+                    </p>
+                  ) : null}
+                  {resource.analyses && resource.analyses.length > 0 && (
+                    <p className="dfir-card-platforms">
+                      <strong>Analyses:</strong>{' '}
+                      {resource.analyses.join(' · ')}
+                    </p>
+                  )}
 <label
   style={{
     display: 'flex',

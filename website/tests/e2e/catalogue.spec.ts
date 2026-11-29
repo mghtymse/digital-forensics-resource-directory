@@ -29,6 +29,28 @@ test('resource catalogue loads correctly', async ({page}) => {
   ).toBeVisible();
 });
 
+test('resource cards distinguish host platforms from analysis platforms', async ({page}) => {
+  await page.goto('resources');
+
+  const pecmd = page.getByRole('article').filter({
+    has: page.getByRole('link', {name: 'PECmd', exact: true}),
+  });
+  await expect(pecmd.getByText('Runs on: Windows · Linux · macOS', {exact: true})).toBeVisible();
+  await expect(pecmd.getByText('Analyses: Windows', {exact: true})).toBeVisible();
+
+  const dftt = page.getByRole('article').filter({
+    has: page.getByRole('link', {name: 'Digital Forensics Tool Testing Images (DFTT)', exact: true}),
+  });
+  await expect(dftt.getByText('Analyses: Windows · Linux', {exact: true})).toBeVisible();
+  await expect(dftt.getByText('Runs on:', {exact: true})).toHaveCount(0);
+
+  const report = page.getByRole('article').filter({
+    has: page.getByRole('link', {name: 'The DFIR Report', exact: true}),
+  });
+  await expect(report.getByText('Creator: The DFIR Report', {exact: true})).toBeVisible();
+  await expect(report.getByText('Analyses:', {exact: true})).toHaveCount(0);
+});
+
 test('resource search works and persists after refresh', async ({page}) => {
   // Open the resource catalogue.
   await page.goto('resources');
