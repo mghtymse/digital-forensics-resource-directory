@@ -236,6 +236,10 @@ export default function ResourceDetail({
 />
 
         <h2>Additional Information</h2>
+        <p>
+          Maintenance status describes whether the resource is still maintained.
+          Last verified is the date the directory last reviewed this listing.
+        </p>
       
 <table>
   <tbody>
@@ -252,7 +256,7 @@ export default function ResourceDetail({
     )}
 
     <tr>
-      <th scope="row">Status</th>
+      <th scope="row">Maintenance Status</th>
       <td>{resource.status || 'Unknown'}</td>
     </tr>
 
