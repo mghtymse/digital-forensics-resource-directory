@@ -299,6 +299,29 @@ test('resource details show access pricing and recorded usage terms near the top
   await expect(page.getByRole('rowheader', {name: 'Open Source', exact: true})).toHaveCount(0);
 });
 
+test('resource details distinguish maintenance status from the directory review date', async ({page}) => {
+  for (const [id, status] of [
+    ['dftt-images', 'Maintenance Uncertain'],
+    ['autopsy', 'Active'],
+  ]) {
+    await page.goto(`resource/${id}`);
+    const details = page.getByRole('main');
+    await expect(details.getByText(
+      'Maintenance status describes whether the resource is still maintained. Last verified is the date the directory last reviewed this listing.',
+      {exact: true},
+    )).toBeVisible();
+
+    const maintenance = details.getByRole('row').filter({
+      has: details.getByRole('rowheader', {name: 'Maintenance Status', exact: true}),
+    });
+    const verification = details.getByRole('row').filter({
+      has: details.getByRole('rowheader', {name: 'Last Verified', exact: true}),
+    });
+    await expect(maintenance.getByRole('cell')).toHaveText(status);
+    await expect(verification.getByRole('cell')).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
 test('resource detail pages display valid related resources', async ({page}) => {
   await page.goto('resource/autopsy');
 
