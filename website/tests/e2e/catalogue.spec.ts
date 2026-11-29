@@ -438,8 +438,41 @@ test('saved searches persist and restore filters', async ({page}) => {
 
   await expect(savedSearch).toHaveCount(0);
 });
+test('a card domain link changes only the domain filter', async ({page}) => {
+  await page.goto('resources?q=Prefetch&domain=Application+Forensics&runsOn=Windows&artefact=Prefetch');
+  const sort = page.getByRole('combobox', {name: 'Sort resources by'});
+  await sort.selectOption('name-asc');
+  await expect(sort).toHaveValue('name-asc');
+
+  await page.getByRole('link', {name: 'Windows Forensics', exact: true}).click();
+
+  await expect(page).toHaveURL(/domain=Windows\+Forensics/);
+  const params = new URL(page.url()).searchParams;
+  expect(Object.fromEntries(params)).toEqual({
+    q: 'Prefetch',
+    domain: 'Windows Forensics',
+    runsOn: 'Windows',
+    artefact: 'Prefetch',
+    sort: 'name-asc',
+  });
+  await expect(page.getByRole('button', {name: 'Remove Domain: Windows Forensics'})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Remove Search: Prefetch'})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Remove Runs On: Windows'})).toBeVisible();
+  await expect(page.getByRole('link', {name: 'PECmd', exact: true})).toBeVisible();
+  await expect(page.locator('.dfir-resource-card')).toHaveCount(1);
+});
+
 test('removing a filter by keyboard restores focus and exposes the result count', async ({page}) => {
-  await page.goto('resources?artefact=Prefetch');
+  await page.goto('resources?artefact=Prefetch&runsOn=Windows');
+
+  const count = page.getByText(`Showing 1 of ${resourceData.length} resources`, {exact: true}).first();
+  const savedSearches = page.getByRole('region', {name: 'Saved searches'});
+  const platformChip = page.getByRole('button', {name: 'Remove Runs On: Windows'});
+  await expect(count).toBeVisible();
+  await expect(platformChip).toBeVisible();
+  await expect(savedSearches).toBeVisible();
+  expect((await count.boundingBox())!.y).toBeLessThan((await savedSearches.boundingBox())!.y);
+  expect((await platformChip.boundingBox())!.y).toBeLessThan((await savedSearches.boundingBox())!.y);
 
   const results = page.getByRole('status').filter({hasText: 'Showing'});
   await expect(results).toHaveText(`Showing 1 of ${resourceData.length} resources`);
@@ -454,4 +487,6 @@ test('removing a filter by keyboard restores focus and exposes the result count'
   await expect(chip).toHaveCount(0);
   await expect(page.getByRole('combobox', {name: 'Artefact', exact: true})).toBeFocused();
   await expect(search).toHaveValue('no-match-audit-query');
+  await expect(platformChip).toBeVisible();
+  await expect(page.getByRole('combobox', {name: 'Runs On'})).toHaveValue('Windows');
 });
