@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import {useHistory, useLocation} from '@docusaurus/router';
 import resourceData from '../data/resources.json';
 
 type Resource = {
@@ -28,8 +29,22 @@ const artefacts = Array.from(
 );
 
 export default function ArtefactsPage() {
-  const [search, setSearch] = useState('');
+  const history = useHistory();
+  const location = useLocation();
+  const search = new URLSearchParams(location.search).get('q') ?? '';
   const [sort, setSort] = useState('name-asc');
+
+  function updateSearch(value: string) {
+    const params = new URLSearchParams(location.search);
+    if (value) {
+      params.set('q', value);
+    } else {
+      params.delete('q');
+    }
+
+    const query = params.toString();
+    history.replace({...location, search: query ? `?${query}` : ''});
+  }
 
   const results = artefacts
     .filter((artefact) =>
@@ -71,7 +86,7 @@ export default function ArtefactsPage() {
                 type="search"
                 value={search}
                 onChange={(event) =>
-                  setSearch(event.target.value)
+                  updateSearch(event.target.value)
                 }
                 placeholder="Search artefacts..."
                 style={{
