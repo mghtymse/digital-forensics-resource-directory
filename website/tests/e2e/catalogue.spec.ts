@@ -477,39 +477,37 @@ for (const names of [
   });
 }
 
-test('artefact discovery and catalogue navigation work', async ({page}) => {
+test('browser Back restores the artefact search and its results', async ({page}) => {
   await page.goto('artefacts');
 
-  await expect(
-    page.getByRole('heading', {
-      name: 'Browse Artefacts',
-      level: 1,
-    })
-  ).toBeVisible();
+  const search = page.getByRole('searchbox', {name: 'Search artefacts'});
+  const artefactHeadings = page.getByRole('main').getByRole('heading', {level: 3});
+  await search.fill('sqlite');
+  await expect(page).toHaveURL(/\/artefacts\?q=sqlite$/);
 
-  const searchBox = page.getByRole('searchbox', {
-    name: 'Search artefacts',
-  });
+  const databases = page.getByRole('link', {name: /^SQLite Databases/});
+  await expect(databases).toBeVisible();
+  const matchingArtefacts = await artefactHeadings.allTextContents();
 
-  await searchBox.fill('Memory Dumps');
+  await databases.click();
+  await expect(page).toHaveURL(/\/resources\?artefact=SQLite(?:%20|\+)Databases/);
+  await expect(page.getByRole('combobox', {name: 'Artefact', exact: true})).toHaveValue('SQLite Databases');
+  await expect(page.locator('.dfir-resource-card').first()).toBeVisible();
 
-  const artefactLink = page.getByRole('link', {
-    name: /Memory Dumps/,
-  });
+  await page.goBack();
+  await expect(search).toHaveValue('sqlite');
+  await expect(artefactHeadings).toHaveText(matchingArtefacts);
+  expect(matchingArtefacts).toEqual(expect.arrayContaining([
+    'SQLite Databases',
+    'SQLite Rollback Journals',
+    'SQLite Write-Ahead Logs (WAL)',
+  ]));
 
-  await expect(artefactLink).toHaveCount(1);
-  await artefactLink.click();
-
-  await expect(page).toHaveURL(/artefact=Memory(?:%20|\+)Dumps/);
-
-  await expect(
-    page.getByRole('combobox', {name: 'Artefact'})
-  ).toHaveValue('Memory Dumps');
-
-  await expect(
-    page.locator('.dfir-resource-card').first()
-  ).toBeVisible();
+  await search.fill('');
+  await expect(page).toHaveURL(/\/artefacts$/);
+  await expect(page.getByRole('heading', {name: 'Prefetch', exact: true})).toBeVisible();
 });
+
 test('saved searches persist and restore filters', async ({page}) => {
   await page.goto('resources');
 
