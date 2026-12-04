@@ -564,6 +564,52 @@ test('saved searches persist and restore filters', async ({page}) => {
 
   await expect(savedSearch).toHaveCount(0);
 });
+test('equivalent saved searches are rejected and an existing search can be renamed', async ({page}) => {
+  await page.goto('resources?q=memory+forensics&domain=Memory+Forensics&type=Tool');
+
+  const saved = page.getByRole('region', {name: 'Saved searches'});
+  const nameField = saved.getByRole('textbox', {name: 'Saved search name'});
+  const save = saved.getByRole('button', {name: 'Save Search', exact: true});
+
+  await expect(saved.getByText(
+    'Named searches are saved in this browser. Use Copy Filter Link to share the current criteria.'
+  )).toBeVisible();
+  await nameField.fill('Memory tools');
+  await save.click();
+  await expect(saved.getByRole('button', {name: 'Memory tools', exact: true})).toBeVisible();
+
+  await page.goto('resources?sort=relevance&type=Tool&q=FORENSICS%20%20memory&domain=Memory%20Forensics');
+  await expect(saved.getByRole('button', {name: 'Memory tools', exact: true})).toBeVisible();
+  await nameField.fill('Duplicate');
+  await save.click();
+  await expect(saved.getByRole('status')).toHaveText('These criteria are already saved as “Memory tools”.');
+  await expect(saved.getByRole('button', {name: 'Duplicate', exact: true})).toHaveCount(0);
+
+  await page.getByRole('combobox', {name: 'Sort resources by'}).selectOption('name-desc');
+  await nameField.fill('Memory tools by name');
+  await save.click();
+  await expect(saved.getByRole('button', {name: 'Memory tools by name', exact: true})).toBeVisible();
+
+  await page.getByRole('button', {name: 'Clear Filters'}).click();
+  await saved.getByRole('button', {name: 'Rename saved search Memory tools', exact: true}).click();
+  const rename = saved.getByRole('textbox', {name: 'New saved search name'});
+  await expect(rename).toHaveValue('Memory tools');
+  await rename.fill('Memory examination');
+  await rename.press('Enter');
+
+  await expect(saved.getByRole('status')).toHaveText('Saved search renamed to “Memory examination”.');
+  await page.reload();
+  await expect(saved.getByRole('button', {name: 'Memory tools', exact: true})).toHaveCount(0);
+  await saved.getByRole('button', {name: 'Memory examination', exact: true}).click();
+  await expect(page).toHaveURL(/q=memory\+forensics/);
+  expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({
+    q: 'memory forensics',
+    domain: 'Memory Forensics',
+    type: 'Tool',
+  });
+  await expect(page.getByRole('combobox', {name: 'Sort resources by'})).toHaveValue('relevance');
+});
+
 test('a card domain link changes only the domain filter', async ({page}) => {
   await page.goto('resources?q=Prefetch&domain=Application+Forensics&runsOn=Windows&artefact=Prefetch');
   const sort = page.getByRole('combobox', {name: 'Sort resources by'});

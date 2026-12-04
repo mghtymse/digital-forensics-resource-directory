@@ -31,6 +31,29 @@ type SavedSearch = {
 
 const SAVED_SEARCHES_KEY = 'dfir-saved-searches';
 
+function readCatalogueCriteria(query: string) {
+  const params = new URLSearchParams(query);
+  const search = params.get('q') ?? '';
+  const domain = params.get('domain') ?? '';
+  const resourceType = params.get('type') ?? '';
+  const artefact = params.get('artefact') ?? '';
+  const keyword = params.get('keyword') ?? '';
+  const runsOn = params.get('runsOn') ?? '';
+  const analyses = params.get('analyses') ?? '';
+  const sort = params.get('sort') ?? (search.trim() ? 'relevance' : 'name-asc');
+
+  return {search, domain, resourceType, artefact, keyword, runsOn, analyses, sort};
+}
+
+function getSearchTerms(search: string) {
+  return search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+function savedSearchCriteriaKey(query: string) {
+  const {search, ...filtersAndSort} = readCatalogueCriteria(query);
+  return JSON.stringify({...filtersAndSort, terms: getSearchTerms(search).sort()});
+}
+
 type FilterField = 'type' | 'domains' | 'artefacts' | 'runs_on' | 'analyses' | 'keywords';
 
 function getOptions(field: FilterField): string[] {
@@ -101,6 +124,8 @@ export default function ResourcesPage() {
 
 const [savedSearches, setSavedSearches] = useState<SavedSearch[]>([]);
 const [savedSearchName, setSavedSearchName] = useState('');
+const [editingSearchId, setEditingSearchId] = useState<string | null>(null);
+const renameTrigger = useRef<HTMLButtonElement | null>(null);
 const [shareMessage, setShareMessage] = useState('');
 
 useEffect(() => {
@@ -160,6 +185,16 @@ function saveCurrentSearch() {
     return;
   }
 
+  const criteriaKey = savedSearchCriteriaKey(location.search);
+  const duplicate = savedSearches.find(
+    (saved) => savedSearchCriteriaKey(saved.query) === criteriaKey
+  );
+
+  if (duplicate) {
+    setShareMessage(`These criteria are already saved as “${duplicate.name}”.`);
+    return;
+  }
+
   const newSearch: SavedSearch = {
     id: crypto.randomUUID(),
     name,
@@ -169,6 +204,30 @@ function saveCurrentSearch() {
   if (updateSavedSearches([...savedSearches, newSearch])) {
     setSavedSearchName('');
     setShareMessage('Search saved successfully.');
+  }
+}
+
+function closeRename() {
+  setEditingSearchId(null);
+  renameTrigger.current?.focus();
+}
+
+function renameSavedSearch(event: React.FormEvent<HTMLFormElement>, id: string) {
+  event.preventDefault();
+  const name = String(new FormData(event.currentTarget).get('name') ?? '').trim();
+
+  if (!name) {
+    setShareMessage('Please enter a name for your search.');
+    return;
+  }
+
+  const updated = savedSearches.map((saved) =>
+    saved.id === id ? {...saved, name} : saved
+  );
+
+  if (updateSavedSearches(updated)) {
+    closeRename();
+    setShareMessage(`Saved search renamed to “${name}”.`);
   }
 }
 
@@ -187,6 +246,7 @@ function deleteSavedSearch(id: string) {
       savedSearches.filter((saved) => saved.id !== id)
     )
   ) {
+    if (editingSearchId === id) setEditingSearchId(null);
     setShareMessage('Saved search removed.');
   }
 }
@@ -200,15 +260,8 @@ async function copyFilterLink() {
   }
 }
   // The URL is our single source of truth for all filters.
-  const params = new URLSearchParams(location.search);
-  const search = params.get('q') ?? '';
-  const domain = params.get('domain') ?? '';
-  const resourceType = params.get('type') ?? '';
-  const artefact = params.get('artefact') ?? '';
-  const keyword = params.get('keyword') ?? '';
-  const runsOn = params.get('runsOn') ?? '';
-  const analyses = params.get('analyses') ?? '';
-  const sort = params.get('sort') ?? (search.trim() ? 'relevance' : 'name-asc');
+  const {search, domain, resourceType, artefact, keyword, runsOn, analyses, sort} =
+    readCatalogueCriteria(location.search);
   const showVerificationDates = sort === 'verified-newest' || sort === 'verified-oldest';
 
   const activeFilters = [
@@ -250,11 +303,7 @@ async function copyFilterLink() {
     history.push({pathname: location.pathname, search: ''});
   }
   // Split the search into individual, case-insensitive terms.
-  const searchTerms = search
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+  const searchTerms = getSearchTerms(search);
 
       // Calculate how closely each resource matches the search terms.
   function relevanceScore(resource: (typeof resources)[number]): number {
@@ -564,7 +613,7 @@ async function copyFilterLink() {
 >
   <h3>Save & Share Searches</h3>
 
-  <p>Save your current filters or share them with others.</p>
+  <p>Named searches are saved in this browser. Use Copy Filter Link to share the current criteria.</p>
 
   <div
     style={{
@@ -637,12 +686,44 @@ async function copyFilterLink() {
 
           <button
             type="button"
+            className="button button--outline button--secondary"
+            onClick={(event) => {
+              renameTrigger.current = event.currentTarget;
+              setEditingSearchId(saved.id);
+              setShareMessage('');
+            }}
+            aria-label={`Rename saved search ${saved.name}`}
+          >
+            Rename
+          </button>
+
+          <button
+            type="button"
             className="button button--outline button--danger"
             onClick={() => deleteSavedSearch(saved.id)}
             aria-label={`Delete saved search ${saved.name}`}
           >
             Delete
           </button>
+
+          {editingSearchId === saved.id && (
+            <form onSubmit={(event) => renameSavedSearch(event, saved.id)}>
+              <label>
+                New saved search name{' '}
+                <input name="name" defaultValue={saved.name} autoFocus />
+              </label>{' '}
+              <button type="submit" className="button button--primary button--sm">
+                Save Name
+              </button>{' '}
+              <button
+                type="button"
+                className="button button--secondary button--sm"
+                onClick={closeRename}
+              >
+                Cancel
+              </button>
+            </form>
+          )}
         </div>
       ))}
     </div>
