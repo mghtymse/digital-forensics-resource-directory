@@ -29,6 +29,30 @@ test('resource catalogue loads correctly', async ({page}) => {
   ).toBeVisible();
 });
 
+test('resource cards fit the catalogue at a 337 pixel viewport', async ({page}) => {
+  await page.setViewportSize({width: 337, height: 800});
+  await page.goto('resources');
+
+  const card = page.getByRole('article').filter({
+    has: page.getByRole('heading', {name: 'AppCompatCacheParser', exact: true}),
+  });
+  await expect(card.getByRole('link', {name: 'AppCompatCacheParser', exact: true})).toBeVisible();
+  await expect(card.getByText('Free', {exact: true})).toBeVisible();
+
+  const layout = await card.evaluate((element) => {
+    const cardBounds = element.getBoundingClientRect();
+    const header = element.querySelector('.dfir-card-top')!;
+    const badge = element.querySelector('.dfir-card-pricing')!;
+    return {
+      headerFits: header.scrollWidth <= header.clientWidth,
+      badgeFits: badge.getBoundingClientRect().right <= cardBounds.right,
+      pageFits: document.documentElement.scrollWidth === document.documentElement.clientWidth,
+    };
+  });
+
+  expect(layout).toEqual({headerFits: true, badgeFits: true, pageFits: true});
+});
+
 test('resource cards distinguish host platforms from analysis platforms', async ({page}) => {
   await page.goto('resources');
 

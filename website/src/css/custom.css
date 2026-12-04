@@ -152,10 +152,16 @@
 
 .dfir-card-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.dfir-card-top > div {
+  min-inline-size: 0;
 }
 
 .dfir-card-top h2 {
@@ -173,6 +179,7 @@
 
 .dfir-card-pricing {
   flex-shrink: 0;
+  max-inline-size: 100%;
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--ifm-color-emphasis-400);
   border-radius: 20px;
