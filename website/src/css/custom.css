@@ -70,6 +70,21 @@
   --ifm-link-hover-color: var(--ifm-color-primary-light);
 }
 
+.dfir-compare-scroll {
+  overflow-x: auto;
+}
+
+.dfir-compare-scroll > table {
+  display: table;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.dfir-compare-scroll:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
 /* Navigation */
 .navbar {
   border-bottom: 1px solid rgba(66, 219, 200, 0.2);

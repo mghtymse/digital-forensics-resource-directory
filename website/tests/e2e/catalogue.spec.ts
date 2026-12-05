@@ -441,6 +441,43 @@ test('resources can be selected and compared', async ({page}) => {
     page.getByRole('columnheader', {name: 'Volatility 3', exact: true})
   ).toBeVisible();
 });
+test('keyboard users can scroll a three-resource comparison at 337 pixels', async ({page}) => {
+  await page.setViewportSize({width: 337, height: 800});
+  await page.goto('compare?ids=db-browser-for-sqlite,fqlite,aleapp');
+
+  const scrollArea = page.getByRole('region', {name: 'Resource comparison table'});
+  const hint = page.getByText('Scroll horizontally to see all columns.', {exact: false});
+  await expect(hint).toBeVisible();
+  await expect(scrollArea).toHaveAccessibleDescription(/Use the Left and Right arrow keys/);
+
+  const table = scrollArea.getByRole('table');
+  for (const column of ['Feature', 'DB Browser for SQLite', 'FQLite', 'ALEAPP']) {
+    await expect(table.getByRole('columnheader', {name: column, exact: true})).toBeVisible();
+  }
+  await expect(table.getByRole('rowheader', {name: 'Description', exact: true})).toBeVisible();
+
+  const backLink = page.getByRole('link', {name: /Back to Browse Resources/});
+  await backLink.focus();
+  await page.keyboard.press('Tab');
+  await expect(scrollArea).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => scrollArea.evaluate((area) => area.scrollLeft)).toBeGreaterThan(0);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => scrollArea.evaluate((area) => area.scrollLeft)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(337);
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(backLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(scrollArea).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(table.getByRole('link', {name: 'DB Browser for SQLite', exact: true})).toBeFocused();
+
+  await page.setViewportSize({width: 1440, height: 900});
+  await expect(hint).toHaveCount(0);
+  await expect(scrollArea).not.toHaveAttribute('tabindex', '0');
+});
+
 test('returning from resource details restores the catalogue query, filters and sort', async ({page, context}) => {
   await page.goto('resources?q=Autopsy&domain=Disk+Forensics&runsOn=Windows&sort=name-desc');
   const catalogueUrl = page.url();
