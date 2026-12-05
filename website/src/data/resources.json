@@ -910,7 +910,7 @@
     ],
     "description": "Command-line forensic acquisition utility based on GNU dd, providing bitstream copying, acquisition-time hashing, split image output, progress reporting and evidence verification.",
     "website": "https://sourceforge.net/projects/dc3dd/",
-    "repository": "",
+    "repository": "https://sourceforge.net/projects/dc3dd/files/dc3dd/",
     "author": "Defense Cyber Crime Center (DC3) and contributors",
     "domains": [
       "Disk Forensics",
@@ -1437,7 +1437,7 @@
       "commercial_use": null
     },
     "open_source": null,
-    "licence": "Not specified",
+    "licence": "",
     "status": "Active",
     "last_verified": "2026-11-13",
     "id": "forensically"
@@ -1862,7 +1862,7 @@
       "commercial_use": null
     },
     "open_source": false,
-    "licence": "Proprietary",
+    "licence": "Proprietary (free edition restricted to non-commercial use)",
     "status": "Active",
     "last_verified": "2026-11-22",
     "id": "ibackup-viewer"
@@ -2001,10 +2001,10 @@
     ],
     "pricing": {
       "model": "Free",
-      "commercial_use": null
+      "commercial_use": true
     },
     "open_source": true,
-    "licence": "MIT (plugin source; external services may have separate terms)",
+    "licence": "MIT",
     "status": "Active",
     "last_verified": "2026-11-13",
     "id": "invid-weverify"
@@ -2050,7 +2050,7 @@
     ],
     "pricing": {
       "model": "Freemium",
-      "commercial_use": null
+      "commercial_use": true
     },
     "open_source": false,
     "licence": "Proprietary",
@@ -2189,7 +2189,7 @@
     ],
     "pricing": {
       "model": "Free",
-      "commercial_use": null
+      "commercial_use": true
     },
     "open_source": true,
     "licence": "GPL-3.0",
@@ -2752,7 +2752,7 @@
       "commercial_use": null
     },
     "open_source": null,
-    "licence": "Not specified",
+    "licence": "",
     "status": "Maintenance Uncertain",
     "last_verified": "2026-11-21",
     "id": "macmru-parser"
@@ -3078,7 +3078,7 @@
       "commercial_use": null
     },
     "open_source": false,
-    "licence": "MVT License v1.1 (source-available; consensual-use restriction)",
+    "licence": "MVT License 1.1",
     "status": "Active",
     "last_verified": "2026-11-13",
     "id": "mobile-verification-toolkit"
@@ -4304,7 +4304,7 @@
     ],
     "pricing": {
       "model": "Free",
-      "commercial_use": null
+      "commercial_use": true
     },
     "open_source": true,
     "licence": "Volatility Software License 1.0",
