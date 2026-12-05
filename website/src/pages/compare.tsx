@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -52,6 +52,27 @@ export default function ComparePage() {
     .map((id) => resources.find((resource) => resource.id === id))
     .filter((resource): resource is Resource => resource !== undefined);
 
+  const hasComparison = selected.length >= 2;
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
+
+  useEffect(() => {
+    const scrollArea = scrollAreaRef.current;
+    const table = tableRef.current;
+    if (!scrollArea || !table) return;
+
+    const updateOverflow = () => {
+      setCanScroll(scrollArea.scrollWidth > scrollArea.clientWidth);
+    };
+
+    updateOverflow();
+    const observer = new ResizeObserver(updateOverflow);
+    observer.observe(scrollArea);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, [hasComparison]);
+
   const rows = [
     {label: 'Description', value: (r: Resource) => r.description},
     {label: 'Resource Type', value: (r: Resource) => formatList(r.type)},
@@ -81,55 +102,70 @@ export default function ComparePage() {
 
         <p>Compare capabilities and catalogue metadata side by side.</p>
 
-        {selected.length < 2 ? (
+        {!hasComparison ? (
           <p>
             Please select at least two valid resources from the catalogue.
           </p>
         ) : (
-          <div style={{overflowX: 'auto'}}>
-            <table style={{width: '100%'}}>
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  {selected.map((resource) => (
-                    <th key={resource.id} scope="col">
-                      <Link to={`/resource/${resource.id}`}>
-                        {resource.name}
-                      </Link>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
+          <>
+            {canScroll && (
+              <p id="comparison-scroll-hint">
+                Scroll horizontally to see all columns. Use the Left and Right
+                arrow keys when the table area has focus.
+              </p>
+            )}
+            <div
+              ref={scrollAreaRef}
+              className="dfir-compare-scroll"
+              role="region"
+              aria-label="Resource comparison table"
+              aria-describedby={canScroll ? 'comparison-scroll-hint' : undefined}
+              tabIndex={canScroll ? 0 : undefined}
+            >
+              <table ref={tableRef}>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    {selected.map((resource) => (
+                      <th key={resource.id} scope="col">
+                        <Link to={`/resource/${resource.id}`}>
+                          {resource.name}
+                        </Link>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
 
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">{row.label}</th>
+                      {selected.map((resource) => (
+                        <td key={resource.id}>
+                          {row.value(resource)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+
+                  <tr>
+                    <th scope="row">Website</th>
                     {selected.map((resource) => (
                       <td key={resource.id}>
-                        {row.value(resource)}
+                        <a
+                          href={resource.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Visit Website ↗
+                        </a>
                       </td>
                     ))}
                   </tr>
-                ))}
-
-                <tr>
-                  <th scope="row">Website</th>
-                  {selected.map((resource) => (
-                    <td key={resource.id}>
-                      <a
-                        href={resource.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visit Website ↗
-                      </a>
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </main>
     </Layout>
