@@ -1464,6 +1464,55 @@
     "id": "exiftool"
   },
   {
+    "name": "FJTA (Forensic Journal Timeline Analyzer)",
+    "type": [
+      "Tool",
+      "Script"
+    ],
+    "description": "Python forensic utility for examining ext4 and XFS filesystem journals, reconstructing metadata activity timelines and highlighting possible file deletion or timestamp manipulation. Distinct from systemd-journald analysis; upstream cautions that testing has mainly used simple disk images, so findings require independent verification.",
+    "website": "https://github.com/mnrkbys/fjta",
+    "repository": "https://github.com/mnrkbys/fjta",
+    "author": "mnrkbys and contributors",
+    "domains": [
+      "Linux Forensics",
+      "Filesystem Forensics",
+      "Timeline Analysis"
+    ],
+    "runs_on": [
+      "Linux"
+    ],
+    "analyses": [
+      "Linux"
+    ],
+    "artefacts": [
+      "Filesystem Journals",
+      "Filesystem Metadata",
+      "Deleted Files",
+      "Disk Images"
+    ],
+    "keywords": [
+      "FJTA",
+      "ext4",
+      "XFS",
+      "Journal Reconstruction",
+      "Timestomping",
+      "File Activity",
+      "Inodes",
+      "Timeline",
+      "Metadata Changes",
+      "Python"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "Apache-2.0",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "fjta"
+  },
+  {
     "name": "FLOSS",
     "type": [
       "Tool"
@@ -2766,6 +2815,58 @@
     "id": "libpff"
   },
   {
+    "name": "Linux Forensics Artefact Reference",
+    "type": [
+      "Website",
+      "Reference",
+      "Cheat Sheet"
+    ],
+    "description": "Publicly accessible Linux forensic artefact reference and printable cheat sheet covering evidence locations, collection commands, timestamp interpretation, permissions, persistence, system logs, user activity and collection limitations across Linux distributions. The reference is documentation, not a validated forensic parser.",
+    "website": "https://www.linuxforensics.app/en/artifacts/cheat-sheet",
+    "repository": "",
+    "author": "Linux Forensics",
+    "domains": [
+      "Linux Forensics",
+      "Forensic Methodology",
+      "Log Analysis"
+    ],
+    "runs_on": [],
+    "analyses": [
+      "Linux"
+    ],
+    "artefacts": [
+      "Authentication Logs",
+      "Application Logs",
+      "Configuration Files",
+      "Filesystem Metadata",
+      "File Metadata"
+    ],
+    "keywords": [
+      "Linux Artefacts",
+      "Cheat Sheet",
+      "Evidence Locations",
+      "systemd Journal",
+      "Shell History",
+      "SSH",
+      "auditd",
+      "Persistence",
+      "ext4",
+      "XFS",
+      "Debian",
+      "Ubuntu",
+      "RHEL"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "linux-forensics-artifact-reference"
+  },
+  {
     "name": "M57-Patents Scenario (2009)",
     "type": [
       "Sample Evidence"
@@ -3737,6 +3838,59 @@
     "status": "Maintenance Uncertain",
     "last_verified": "2026-11-22",
     "id": "plistutils"
+  },
+  {
+    "name": "pylast",
+    "type": [
+      "Tool",
+      "Script"
+    ],
+    "description": "Python utility for examining Linux authentication artefacts from acquired evidence, including legacy wtmp/btmp/utmp files, modern SQLite wtmpdb records, auth.log and systemd journals. Exports text, TSV or SQLite with source-file hashes; systemd journal processing requires journalctl.",
+    "website": "https://github.com/ForensicFoundry/pylast",
+    "repository": "https://github.com/ForensicFoundry/pylast",
+    "author": "Forensic Foundry",
+    "domains": [
+      "Linux Forensics",
+      "Log Analysis",
+      "Timeline Analysis"
+    ],
+    "runs_on": [
+      "Linux",
+      "macOS",
+      "Unix / BSD"
+    ],
+    "analyses": [
+      "Linux"
+    ],
+    "artefacts": [
+      "Authentication Logs",
+      "Application Logs",
+      "SQLite Databases"
+    ],
+    "keywords": [
+      "Login Records",
+      "wtmp",
+      "btmp",
+      "utmp",
+      "wtmpdb",
+      "auth.log",
+      "systemd Journal",
+      "journalctl",
+      "SSH",
+      "sudo",
+      "PAM",
+      "Authentication Events",
+      "UTC"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "GPL-3.0",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "pylast"
   },
   {
     "name": "qpdf",
