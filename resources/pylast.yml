@@ -1,0 +1,43 @@
+name: pylast
+type:
+  - Tool
+  - Script
+description: "Python utility for examining Linux authentication artefacts from acquired evidence, including legacy wtmp/btmp/utmp files, modern SQLite wtmpdb records, auth.log and systemd journals. Exports text, TSV or SQLite with source-file hashes; systemd journal processing requires journalctl."
+website: https://github.com/ForensicFoundry/pylast
+repository: https://github.com/ForensicFoundry/pylast
+author: Forensic Foundry
+domains:
+  - Linux Forensics
+  - Log Analysis
+  - Timeline Analysis
+runs_on:
+  - Linux
+  - macOS
+  - Unix / BSD
+analyses:
+  - Linux
+artefacts:
+  - Authentication Logs
+  - Application Logs
+  - SQLite Databases
+keywords:
+  - Login Records
+  - wtmp
+  - btmp
+  - utmp
+  - wtmpdb
+  - auth.log
+  - systemd Journal
+  - journalctl
+  - SSH
+  - sudo
+  - PAM
+  - Authentication Events
+  - UTC
+pricing:
+  model: Free
+  commercial_use: true
+open_source: true
+licence: GPL-3.0
+status: Active
+last_verified: "2026-12-14"
