@@ -1,0 +1,37 @@
+name: DKIM Bulk Signature Verifier
+type:
+  - Tool
+  - Script
+description: "Python forensic triage utility for bulk DKIM verification of EML messages, including signed-header and body-hash checks, multiple signatures, evidence hashing, public-key preservation and CSV reporting. A valid DKIM signature does not independently prove sender identity."
+website: https://github.com/jjrboucher/DKIM-Validator
+repository: https://github.com/jjrboucher/DKIM-Validator
+author: Jacques Boucher
+domains:
+  - Email Forensics
+  - Application Forensics
+runs_on:
+  - Windows
+  - macOS
+  - Linux
+analyses: []
+artefacts:
+  - Email
+  - File Metadata
+keywords:
+  - DKIM
+  - EML
+  - Email Authentication
+  - Message Integrity
+  - Digital Signatures
+  - Public Key
+  - DNS
+  - Signature Verification
+  - Email Headers
+  - Forensic Triage
+pricing:
+  model: Free
+  commercial_use: true
+open_source: true
+licence: "Apache-2.0 (software); CC-BY-4.0 (documentation)"
+status: Active
+last_verified: "2026-12-14"
