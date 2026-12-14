@@ -1,0 +1,35 @@
+name: "Google Vault Export Guidance"
+type:
+  - Documentation
+  - Reference
+description: "Official Google Workspace Vault guidance for searching and exporting preserved Workspace content, including Gmail messages and associated export metadata. Covers export workflows and required privileges; use of Vault requires appropriate Google Workspace access and licensing."
+website: https://knowledge.workspace.google.com/vault/exports/export-data-from-vault
+repository: ""
+author: Google
+domains:
+  - Cloud Forensics
+  - Email Forensics
+  - Evidence Handling
+runs_on: []
+analyses:
+  - Cloud
+artefacts:
+  - Email
+  - Cloud Storage Metadata
+keywords:
+  - Google Vault
+  - Google Workspace
+  - Gmail
+  - eDiscovery
+  - Email Export
+  - MBOX
+  - Metadata Export
+  - Evidence Preservation
+  - Retention
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"
