@@ -24,7 +24,6 @@ analyses:
   - Cloud
 
 artefacts:
-  - Identity / Sign-in Logs
   - Application Databases
 
 keywords:
