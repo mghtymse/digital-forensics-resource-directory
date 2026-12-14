@@ -2,12 +2,19 @@
 
 Thanks for helping to build the Digital Forensics Resource Directory. Our goal is a **curated, searchable catalogue** of useful digital forensics tools, websites, blogs, training, datasets and related resources—not a general-purpose wiki.
 
-## Add a resource
+## Choose how to contribute
+
+- **Suggest a resource (no YAML needed):** use the [Suggest a Resource form](https://github.com/mghtymse/digital-forensics-resource-directory/issues/new/choose). A maintainer reviews suggestions and prepares approved catalogue entries.
+- **Submit a resource record:** follow the steps below to add or update a YAML file and propose it through a pull request. This route is suitable if you are comfortable editing files in GitHub.
+
+Both routes require a GitHub account. Check the [published directory](https://mghtymse.github.io/digital-forensics-resource-directory/) for an existing entry first.
+
+## Add a resource using a pull request
 
 1. Check the `resources/` directory to avoid duplicates.
 2. Copy `templates/resource.yml` to a new file at `resources/<resource-name>.yml`. Use lowercase letters, numbers and hyphens in filenames (for example, `resources/example-tool.yml`).
 3. Fill in the resource's details. Use the exact vocabulary values in `taxonomy/vocabulary.yml` for `type`, `domains`, `runs_on`, `analyses`, `artefacts`, `pricing.model` and `status`.
-4. Visit the official resource page, check the information you can verify and set `last_verified` to today's date in `YYYY-MM-DD` format, **quoted** (for example, `"2026-10-24"`). Never enter a verification date unless you performed the check.
+4. Visit the official resource page, check the information you can verify and set `last_verified` to the date you actually completed the checks in `YYYY-MM-DD` format, **quoted** (for example, `"2026-10-24"`). Never enter or advance a verification date unless you performed the check.
 5. Save the file, then propose the change through a pull request (or use GitHub's normal commit workflow if you maintain the repository). Explain why the resource belongs in the directory and mention anything uncertain.
 
 ### Required before publishing
@@ -50,11 +57,14 @@ Use `[]` for an empty classification list; use `null` for unknown boolean-like v
 
 ## Editing through the GitHub website
 
-For beginners: open the repository, choose **Add file → Create new file**, and type a filename with its folder prefix, such as `templates/resource.yml`. GitHub will create the folder if needed. Paste the contents, then use **Commit changes**. Repeat for the other files, or upload the files using **Add file → Upload files** while inside the desired directory.
+1. Open [`templates/resource.yml`](templates/resource.yml) and choose **Raw** to copy its contents. **Do not edit or replace the template itself.**
+2. From the repository, choose **Add file → Create new file**, and enter a new path such as `resources/example-tool.yml` (not `templates/resource.yml`). Paste the copied template, then replace its placeholders with verified resource details.
+3. Choose **Commit changes** and create a **new branch** for your changes rather than committing directly to `main`. You may also upload a completed YAML file into `resources/` on your branch.
+4. Open a pull request from your branch into `main`. Explain the resource's forensic value, link to its official source, and identify uncertain metadata. Review any automated validation or website-test results and address failures.
 
-## Project stage
+## Current project workflow
 
-This is the first, deliberately small contribution standard. The website and automatic schema validation are still to come. We'll test the metadata against a small, varied set of real resources and refine the rules before scaling up.
+The [public directory](https://mghtymse.github.io/digital-forensics-resource-directory/) is a live Docusaurus website backed by YAML files in `resources/`. Resource records are checked by automated validation, and website regression tests run on pull requests. Maintainers review evidence, classifications and any outstanding uncertainties before merging. Automated checks do not independently verify that a resource's forensic claims are correct.
 
 ## Resource Verification Procedure
 
@@ -190,14 +200,11 @@ Verification is an ongoing process. Previously accepted resources may require up
 
 ## Suggesting a Resource
 
-We welcome suggestions for digital forensics and incident response
-resources.
-
-You do not need to create a YAML file to suggest a resource.
+We welcome suggestions for digital forensics and incident response resources. Use the existing GitHub issue form if you prefer not to prepare a YAML record or pull request.
 
 ### How to suggest a resource
 
-1. Check the directory to see whether the resource is already listed.
+1. Check the [published directory](https://mghtymse.github.io/digital-forensics-resource-directory/) to see whether the resource is already listed.
 2. Open the [Suggest a Resource form](https://github.com/mghtymse/digital-forensics-resource-directory/issues/new/choose).
 3. Select **Suggest a Resource**.
 4. Provide the resource name, official URL and a brief description.
