@@ -1,0 +1,38 @@
+name: "Microsoft Purview eDiscovery Documentation"
+type:
+  - Documentation
+  - Reference
+description: "Official Microsoft guidance for eDiscovery cases, searches, holds and exports across Exchange Online, OneDrive, SharePoint and Microsoft Teams. Explains mailbox and document evidence collection, available export formats and access requirements; using eDiscovery requires suitable Microsoft 365 licences and permissions."
+website: https://learn.microsoft.com/en-us/purview/edisc-features-components
+repository: ""
+author: Microsoft
+domains:
+  - Cloud Forensics
+  - Email Forensics
+  - Evidence Handling
+analyses:
+  - Cloud
+runs_on: []
+artefacts:
+  - Email
+  - Cloud Storage Metadata
+  - Cloud Audit Logs
+keywords:
+  - Microsoft Purview
+  - Microsoft 365
+  - Exchange Online
+  - OneDrive
+  - SharePoint
+  - Teams
+  - eDiscovery
+  - Legal Hold
+  - Content Search
+  - Evidence Export
+  - PST
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"
