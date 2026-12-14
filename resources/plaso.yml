@@ -12,6 +12,7 @@ author: "Log2Timeline project contributors"
 domains:
   - Timeline Analysis
   - Digital Forensics
+  - Linux Forensics
 
 runs_on:
   - Linux
