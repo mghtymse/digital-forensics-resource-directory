@@ -17,6 +17,7 @@ domains:
   - Disk Forensics
   - Filesystem Forensics
   - Timeline Analysis
+  - Linux Forensics
 
 runs_on:
   - Windows
