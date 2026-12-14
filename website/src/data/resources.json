@@ -552,6 +552,50 @@
     "id": "autopsy"
   },
   {
+    "name": "AWS Well-Architected - Prepare Forensic Capabilities",
+    "type": [
+      "Documentation",
+      "Reference"
+    ],
+    "description": "Official AWS Well-Architected guidance for preparing cloud forensic investigations, including evidence preservation procedures, point-in-time snapshots, log availability, chain of custody and incident-response playbooks. It describes preparation practices rather than providing an acquisition tool.",
+    "website": "https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp10.html",
+    "repository": "",
+    "author": "Amazon Web Services",
+    "domains": [
+      "Cloud Forensics",
+      "Evidence Handling",
+      "Forensic Methodology"
+    ],
+    "runs_on": [],
+    "analyses": [
+      "Cloud"
+    ],
+    "artefacts": [
+      "Disk Images",
+      "Cloud Audit Logs",
+      "Cloud Storage Metadata"
+    ],
+    "keywords": [
+      "AWS",
+      "Amazon EBS",
+      "Snapshots",
+      "Evidence Preservation",
+      "Forensic Readiness",
+      "Chain of Custody",
+      "Incident Response",
+      "CloudTrail"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "aws-prepare-forensic-capabilities"
+  },
+  {
     "name": "Bitcoin ETL",
     "type": [
       "Tool",
@@ -1677,6 +1721,50 @@
     "status": "Active",
     "last_verified": "2026-11-21",
     "id": "ftk-imager"
+  },
+  {
+    "name": "Google Vault Export Guidance",
+    "type": [
+      "Documentation",
+      "Reference"
+    ],
+    "description": "Official Google Workspace Vault guidance for searching and exporting preserved Workspace content, including Gmail messages and associated export metadata. Covers export workflows and required privileges; use of Vault requires appropriate Google Workspace access and licensing.",
+    "website": "https://knowledge.workspace.google.com/vault/exports/export-data-from-vault",
+    "repository": "",
+    "author": "Google",
+    "domains": [
+      "Cloud Forensics",
+      "Email Forensics",
+      "Evidence Handling"
+    ],
+    "runs_on": [],
+    "analyses": [
+      "Cloud"
+    ],
+    "artefacts": [
+      "Email",
+      "Cloud Storage Metadata"
+    ],
+    "keywords": [
+      "Google Vault",
+      "Google Workspace",
+      "Gmail",
+      "eDiscovery",
+      "Email Export",
+      "MBOX",
+      "Metadata Export",
+      "Evidence Preservation",
+      "Retention"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "google-vault-export-guide"
   },
   {
     "name": "GraphSense",
@@ -3044,6 +3132,53 @@
     "id": "mftecmd"
   },
   {
+    "name": "Microsoft Purview eDiscovery Documentation",
+    "type": [
+      "Documentation",
+      "Reference"
+    ],
+    "description": "Official Microsoft guidance for eDiscovery cases, searches, holds and exports across Exchange Online, OneDrive, SharePoint and Microsoft Teams. Explains mailbox and document evidence collection, available export formats and access requirements; using eDiscovery requires suitable Microsoft 365 licences and permissions.",
+    "website": "https://learn.microsoft.com/en-us/purview/edisc-features-components",
+    "repository": "",
+    "author": "Microsoft",
+    "domains": [
+      "Cloud Forensics",
+      "Email Forensics",
+      "Evidence Handling"
+    ],
+    "analyses": [
+      "Cloud"
+    ],
+    "runs_on": [],
+    "artefacts": [
+      "Email",
+      "Cloud Storage Metadata",
+      "Cloud Audit Logs"
+    ],
+    "keywords": [
+      "Microsoft Purview",
+      "Microsoft 365",
+      "Exchange Online",
+      "OneDrive",
+      "SharePoint",
+      "Teams",
+      "eDiscovery",
+      "Legal Hold",
+      "Content Search",
+      "Evidence Export",
+      "PST"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "microsoft-purview-ediscovery-docs"
+  },
+  {
     "name": "MITRE ATT&CK",
     "type": [
       "Reference"
@@ -3772,6 +3907,86 @@
     "status": "Active",
     "last_verified": "2026-11-21",
     "id": "registry-explorer"
+  },
+  {
+    "name": "RFC 5322 - Internet Message Format",
+    "type": [
+      "Documentation",
+      "Reference"
+    ],
+    "description": "IETF specification defining the syntax of Internet email messages, including message headers, address and date fields, trace fields and message bodies. Provides an authoritative reference for interpreting raw email evidence; see RFC 6854 for an update to the standard.",
+    "website": "https://www.rfc-editor.org/info/rfc5322/",
+    "repository": "",
+    "author": "Pete Resnick (IETF)",
+    "domains": [
+      "Email Forensics",
+      "Forensic Methodology"
+    ],
+    "runs_on": [],
+    "analyses": [],
+    "artefacts": [
+      "Email"
+    ],
+    "keywords": [
+      "RFC 5322",
+      "Internet Message Format",
+      "EML",
+      "Email Headers",
+      "Received Headers",
+      "Message-ID",
+      "Trace Fields",
+      "Timestamps",
+      "Email Evidence"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "rfc-5322-internet-message-format"
+  },
+  {
+    "name": "RFC 6376 - DKIM Signatures",
+    "type": [
+      "Documentation",
+      "Reference"
+    ],
+    "description": "IETF standard specifying DomainKeys Identified Mail (DKIM) signature generation and verification, including signed header fields, canonicalization and public-key lookup. Useful when interpreting authentication evidence; a valid DKIM signature does not by itself prove the identity of the human sender.",
+    "website": "https://www.rfc-editor.org/info/rfc6376/",
+    "repository": "",
+    "author": "Dave Crocker, Tony Hansen and Murray S. Kucherawy (IETF)",
+    "domains": [
+      "Email Forensics",
+      "Forensic Methodology"
+    ],
+    "runs_on": [],
+    "analyses": [],
+    "artefacts": [
+      "Email"
+    ],
+    "keywords": [
+      "RFC 6376",
+      "DKIM",
+      "Email Authentication",
+      "Digital Signatures",
+      "Email Headers",
+      "Canonicalization",
+      "Public Key",
+      "Sender Identity",
+      "Message Integrity"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "rfc-6376-dkim-signatures"
   },
   {
     "name": "ROADtools",

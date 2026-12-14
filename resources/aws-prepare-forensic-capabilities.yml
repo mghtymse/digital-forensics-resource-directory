@@ -1,0 +1,35 @@
+name: "AWS Well-Architected - Prepare Forensic Capabilities"
+type:
+  - Documentation
+  - Reference
+description: "Official AWS Well-Architected guidance for preparing cloud forensic investigations, including evidence preservation procedures, point-in-time snapshots, log availability, chain of custody and incident-response playbooks. It describes preparation practices rather than providing an acquisition tool."
+website: https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp10.html
+repository: ""
+author: Amazon Web Services
+domains:
+  - Cloud Forensics
+  - Evidence Handling
+  - Forensic Methodology
+runs_on: []
+analyses:
+  - Cloud
+artefacts:
+  - Disk Images
+  - Cloud Audit Logs
+  - Cloud Storage Metadata
+keywords:
+  - AWS
+  - Amazon EBS
+  - Snapshots
+  - Evidence Preservation
+  - Forensic Readiness
+  - Chain of Custody
+  - Incident Response
+  - CloudTrail
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"

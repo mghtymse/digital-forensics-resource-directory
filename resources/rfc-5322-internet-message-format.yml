@@ -1,0 +1,32 @@
+name: "RFC 5322 - Internet Message Format"
+type:
+  - Documentation
+  - Reference
+description: "IETF specification defining the syntax of Internet email messages, including message headers, address and date fields, trace fields and message bodies. Provides an authoritative reference for interpreting raw email evidence; see RFC 6854 for an update to the standard."
+website: https://www.rfc-editor.org/info/rfc5322/
+repository: ""
+author: "Pete Resnick (IETF)"
+domains:
+  - Email Forensics
+  - Forensic Methodology
+runs_on: []
+analyses: []
+artefacts:
+  - Email
+keywords:
+  - RFC 5322
+  - Internet Message Format
+  - EML
+  - Email Headers
+  - Received Headers
+  - Message-ID
+  - Trace Fields
+  - Timestamps
+  - Email Evidence
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"
