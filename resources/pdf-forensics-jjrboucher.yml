@@ -1,0 +1,39 @@
+name: PDF Forensics (Jacques Boucher)
+type:
+  - Tool Suite
+  - Course
+  - Reference
+description: "Free PDF forensic examination and training package comprising a desktop and command-line analysis suite, browser-based PDF Structure Explorer, technical reference guide and self-paced examiner course. Supports structural inspection, alteration indicators and independently verified examination workflows."
+website: https://github.com/jjrboucher/PDF-Forensics
+repository: https://github.com/jjrboucher/PDF-Forensics
+author: Jacques Boucher
+domains:
+  - Document Forensics
+  - Forensic Methodology
+runs_on:
+  - Windows
+  - macOS
+  - Linux
+  - Browser
+analyses: []
+artefacts:
+  - File Metadata
+  - Embedded Metadata
+keywords:
+  - PDF
+  - PDF Structure
+  - Incremental Updates
+  - PDF Alteration
+  - Document Examination
+  - PDF Explorer
+  - PDF Forensics Suite
+  - Training
+  - Independent Verification
+  - Technical Guide
+pricing:
+  model: Free
+  commercial_use: true
+open_source: true
+licence: "Apache-2.0 (software and explorer); CC-BY-4.0 (course and guides)"
+status: Active
+last_verified: "2026-12-14"
