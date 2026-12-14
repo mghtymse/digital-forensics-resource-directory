@@ -518,7 +518,8 @@
     "domains": [
       "Disk Forensics",
       "Filesystem Forensics",
-      "Timeline Analysis"
+      "Timeline Analysis",
+      "Email Forensics"
     ],
     "runs_on": [
       "Windows",
@@ -533,7 +534,8 @@
       "Disk Images",
       "Filesystem Metadata",
       "Windows Registry",
-      "Browser History"
+      "Browser History",
+      "Email"
     ],
     "keywords": [
       "Deleted Data Recovery",
@@ -3516,7 +3518,8 @@
     "author": "Log2Timeline project contributors",
     "domains": [
       "Timeline Analysis",
-      "Digital Forensics"
+      "Digital Forensics",
+      "Linux Forensics"
     ],
     "runs_on": [
       "Linux",
@@ -3794,7 +3797,6 @@
       "Cloud"
     ],
     "artefacts": [
-      "Identity / Sign-in Logs",
       "Application Databases"
     ],
     "keywords": [
@@ -4202,7 +4204,8 @@
     "domains": [
       "Disk Forensics",
       "Filesystem Forensics",
-      "Timeline Analysis"
+      "Timeline Analysis",
+      "Linux Forensics"
     ],
     "runs_on": [
       "Windows",
@@ -4379,7 +4382,8 @@
       "DFIR",
       "Live Forensics",
       "Incident Response",
-      "Threat Hunting"
+      "Threat Hunting",
+      "Linux Forensics"
     ],
     "runs_on": [
       "Windows",
