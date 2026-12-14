@@ -826,6 +826,52 @@
     "id": "cloud-forensics-utils"
   },
   {
+    "name": "Colourize RSIDs",
+    "type": [
+      "Tool",
+      "Script"
+    ],
+    "description": "Python application that colour-codes visible Microsoft Word DOCX text by revision-save identifier (rsidR), with document previews, examination logs and per-identifier reports. RSID findings require independent verification and do not establish authorship on their own.",
+    "website": "https://github.com/jjrboucher/Colourize-RSIDs",
+    "repository": "https://github.com/jjrboucher/Colourize-RSIDs",
+    "author": "Jacques Boucher",
+    "domains": [
+      "Document Forensics",
+      "Application Forensics"
+    ],
+    "runs_on": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "analyses": [],
+    "artefacts": [
+      "File Metadata",
+      "Embedded Metadata"
+    ],
+    "keywords": [
+      "DOCX",
+      "Microsoft Word",
+      "OOXML",
+      "Revision Save Identifier",
+      "RSID",
+      "rsidR",
+      "Document Editing",
+      "Document History",
+      "Text Colourization",
+      "Examination Report"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": null,
+    "licence": "",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "colourize-rsids"
+  },
+  {
     "name": "CyberChef",
     "type": [
       "Tool"
@@ -1238,6 +1284,52 @@
     "status": "Active",
     "last_verified": "2026-11-22",
     "id": "dfvfs"
+  },
+  {
+    "name": "DKIM Bulk Signature Verifier",
+    "type": [
+      "Tool",
+      "Script"
+    ],
+    "description": "Python forensic triage utility for bulk DKIM verification of EML messages, including signed-header and body-hash checks, multiple signatures, evidence hashing, public-key preservation and CSV reporting. A valid DKIM signature does not independently prove sender identity.",
+    "website": "https://github.com/jjrboucher/DKIM-Validator",
+    "repository": "https://github.com/jjrboucher/DKIM-Validator",
+    "author": "Jacques Boucher",
+    "domains": [
+      "Email Forensics",
+      "Application Forensics"
+    ],
+    "runs_on": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "analyses": [],
+    "artefacts": [
+      "Email",
+      "File Metadata"
+    ],
+    "keywords": [
+      "DKIM",
+      "EML",
+      "Email Authentication",
+      "Message Integrity",
+      "Digital Signatures",
+      "Public Key",
+      "DNS",
+      "Signature Verification",
+      "Email Headers",
+      "Forensic Triage"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "Apache-2.0 (software); CC-BY-4.0 (documentation)",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "dkim-bulk-signature-verifier"
   },
   {
     "name": "EvtxECmd",
@@ -3084,6 +3176,54 @@
     "id": "mobile-verification-toolkit"
   },
   {
+    "name": "MS Word Parser",
+    "type": [
+      "Tool"
+    ],
+    "description": "Python-based forensic parser for DOCX, DOTX and DOTM files, examining document metadata, comments, tracked changes, revision-save identifiers and package contents. Supports bulk triage, timelines, Excel and SQLite reporting.",
+    "website": "https://github.com/jjrboucher/MS-Word-Parser",
+    "repository": "https://github.com/jjrboucher/MS-Word-Parser",
+    "author": "Jacques Boucher",
+    "domains": [
+      "Document Forensics",
+      "Application Forensics",
+      "Timeline Analysis"
+    ],
+    "runs_on": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "analyses": [],
+    "artefacts": [
+      "File Metadata",
+      "Embedded Metadata"
+    ],
+    "keywords": [
+      "Microsoft Word",
+      "DOCX",
+      "DOTX",
+      "DOTM",
+      "OOXML",
+      "RSID",
+      "Tracked Changes",
+      "Comments",
+      "Document History",
+      "Document Triage",
+      "Excel",
+      "SQLite"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "MIT",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "ms-word-parser"
+  },
+  {
     "name": "NIST CFReDS",
     "type": [
       "Directory / Index"
@@ -3233,6 +3373,54 @@
     "status": "Active",
     "last_verified": "2026-11-22",
     "id": "oledump"
+  },
+  {
+    "name": "PDF Forensics (Jacques Boucher)",
+    "type": [
+      "Tool Suite",
+      "Course",
+      "Reference"
+    ],
+    "description": "Free PDF forensic examination and training package comprising a desktop and command-line analysis suite, browser-based PDF Structure Explorer, technical reference guide and self-paced examiner course. Supports structural inspection, alteration indicators and independently verified examination workflows.",
+    "website": "https://github.com/jjrboucher/PDF-Forensics",
+    "repository": "https://github.com/jjrboucher/PDF-Forensics",
+    "author": "Jacques Boucher",
+    "domains": [
+      "Document Forensics",
+      "Forensic Methodology"
+    ],
+    "runs_on": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Browser"
+    ],
+    "analyses": [],
+    "artefacts": [
+      "File Metadata",
+      "Embedded Metadata"
+    ],
+    "keywords": [
+      "PDF",
+      "PDF Structure",
+      "Incremental Updates",
+      "PDF Alteration",
+      "Document Examination",
+      "PDF Explorer",
+      "PDF Forensics Suite",
+      "Training",
+      "Independent Verification",
+      "Technical Guide"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "Apache-2.0 (software and explorer); CC-BY-4.0 (course and guides)",
+    "status": "Active",
+    "last_verified": "2026-12-14",
+    "id": "pdf-forensics-jjrboucher"
   },
   {
     "name": "PECmd",
