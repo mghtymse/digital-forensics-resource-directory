@@ -13,7 +13,6 @@ runs_on: []
 analyses: []
 artefacts:
   - Email
-  - DNS Logs
 keywords:
   - RFC 6376
   - DKIM
