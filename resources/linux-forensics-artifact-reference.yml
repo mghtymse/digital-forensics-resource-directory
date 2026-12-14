@@ -1,0 +1,43 @@
+name: "Linux Forensics Artefact Reference"
+type:
+  - Website
+  - Reference
+  - Cheat Sheet
+description: "Publicly accessible Linux forensic artefact reference and printable cheat sheet covering evidence locations, collection commands, timestamp interpretation, permissions, persistence, system logs, user activity and collection limitations across Linux distributions. The reference is documentation, not a validated forensic parser."
+website: https://www.linuxforensics.app/en/artifacts/cheat-sheet
+repository: ""
+author: "Linux Forensics"
+domains:
+  - Linux Forensics
+  - Forensic Methodology
+  - Log Analysis
+runs_on: []
+analyses:
+  - Linux
+artefacts:
+  - Authentication Logs
+  - Application Logs
+  - Configuration Files
+  - Filesystem Metadata
+  - File Metadata
+keywords:
+  - Linux Artefacts
+  - Cheat Sheet
+  - Evidence Locations
+  - systemd Journal
+  - Shell History
+  - SSH
+  - auditd
+  - Persistence
+  - ext4
+  - XFS
+  - Debian
+  - Ubuntu
+  - RHEL
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"
