@@ -1,0 +1,39 @@
+name: "FJTA (Forensic Journal Timeline Analyzer)"
+type:
+  - Tool
+  - Script
+description: "Python forensic utility for examining ext4 and XFS filesystem journals, reconstructing metadata activity timelines and highlighting possible file deletion or timestamp manipulation. Distinct from systemd-journald analysis; upstream cautions that testing has mainly used simple disk images, so findings require independent verification."
+website: https://github.com/mnrkbys/fjta
+repository: https://github.com/mnrkbys/fjta
+author: "mnrkbys and contributors"
+domains:
+  - Linux Forensics
+  - Filesystem Forensics
+  - Timeline Analysis
+runs_on:
+  - Linux
+analyses:
+  - Linux
+artefacts:
+  - Filesystem Journals
+  - Filesystem Metadata
+  - Deleted Files
+  - Disk Images
+keywords:
+  - FJTA
+  - ext4
+  - XFS
+  - Journal Reconstruction
+  - Timestomping
+  - File Activity
+  - Inodes
+  - Timeline
+  - Metadata Changes
+  - Python
+pricing:
+  model: Free
+  commercial_use: true
+open_source: true
+licence: Apache-2.0
+status: Active
+last_verified: "2026-12-14"
