@@ -1,0 +1,39 @@
+name: MS Word Parser
+type:
+  - Tool
+description: "Python-based forensic parser for DOCX, DOTX and DOTM files, examining document metadata, comments, tracked changes, revision-save identifiers and package contents. Supports bulk triage, timelines, Excel and SQLite reporting."
+website: https://github.com/jjrboucher/MS-Word-Parser
+repository: https://github.com/jjrboucher/MS-Word-Parser
+author: Jacques Boucher
+domains:
+  - Document Forensics
+  - Application Forensics
+  - Timeline Analysis
+runs_on:
+  - Windows
+  - macOS
+  - Linux
+analyses: []
+artefacts:
+  - File Metadata
+  - Embedded Metadata
+keywords:
+  - Microsoft Word
+  - DOCX
+  - DOTX
+  - DOTM
+  - OOXML
+  - RSID
+  - Tracked Changes
+  - Comments
+  - Document History
+  - Document Triage
+  - Excel
+  - SQLite
+pricing:
+  model: Free
+  commercial_use: true
+open_source: true
+licence: MIT
+status: Active
+last_verified: "2026-12-14"
