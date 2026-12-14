@@ -1,0 +1,37 @@
+name: Colourize RSIDs
+type:
+  - Tool
+  - Script
+description: "Python application that colour-codes visible Microsoft Word DOCX text by revision-save identifier (rsidR), with document previews, examination logs and per-identifier reports. RSID findings require independent verification and do not establish authorship on their own."
+website: https://github.com/jjrboucher/Colourize-RSIDs
+repository: https://github.com/jjrboucher/Colourize-RSIDs
+author: Jacques Boucher
+domains:
+  - Document Forensics
+  - Application Forensics
+runs_on:
+  - Windows
+  - macOS
+  - Linux
+analyses: []
+artefacts:
+  - File Metadata
+  - Embedded Metadata
+keywords:
+  - DOCX
+  - Microsoft Word
+  - OOXML
+  - Revision Save Identifier
+  - RSID
+  - rsidR
+  - Document Editing
+  - Document History
+  - Text Colourization
+  - Examination Report
+pricing:
+  model: Free
+  commercial_use: null
+open_source: null
+licence: ""
+status: Active
+last_verified: "2026-12-14"
