@@ -15,6 +15,7 @@ domains:
   - Disk Forensics
   - Filesystem Forensics
   - Timeline Analysis
+  - Email Forensics
 
 runs_on:
   - Windows
@@ -30,6 +31,7 @@ artefacts:
   - Filesystem Metadata
   - Windows Registry
   - Browser History
+  - Email
 
 keywords:
   - Deleted Data Recovery
