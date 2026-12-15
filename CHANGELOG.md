@@ -2,7 +2,40 @@
 
 All notable changes to the Digital Forensics Resource Directory are documented here.
 
-## [0.7.0] — Unreleased
+## [0.8.0] — 2026-12-15
+
+### Added
+- Expanded the catalogue from **100 to 112** resources, including document and email forensic utilities, official cloud/email evidence references, and Linux forensic analysis resources.
+- Added a detailed Linux forensic artefact reference, Linux authentication and login artefact tooling, and filesystem journal examination resources.
+- Added official guidance for cloud/eDiscovery evidence handling and email format/authentication standards.
+
+### Improved
+- Corrected resource domain and artefact classifications following a focused forensic-examination coverage audit.
+- Updated contributor guidance with two supported routes: suggest a resource through GitHub Issues, or submit a resource YAML pull request.
+- Completed a 112-resource catalogue-quality audit with evidence-backed licence and maintenance dispositions; corrected the mac-robber maintenance status and verification date.
+- Strengthened automated link checks with retries, request pacing, a longer timeout and lower concurrency.
+- Added separate, explicit monitoring of a Linux Forensics reference whose host rate-limits GitHub Actions; automated HTTP 429 remains a warning, not a successful verification.
+
+### Validation
+- **112/112** resources passed metadata validation, with **0 failures** and **11 advisory duplicate/shared-URL warnings**.
+- **27** Playwright website regression tests passed.
+- GitHub Pages deployment succeeded on `main`.
+- Latest manual link run: **198 URL entries considered; 197 successful checks, 1 separately monitored exclusion, 0 timeouts and 0 main-check errors**.
+- Stale-resource report: **112 scanned, 0 overdue, 0 date problems**.
+
+### Known Review Items
+- **16** catalogue resources retain **20 advisory metadata flags**, including uncertain maintenance or usage/licensing information; these were individually reviewed rather than guessed.
+- The [Linux Forensics cheat sheet](https://www.linuxforensics.app/en/artifacts/cheat-sheet) was independently confirmed accessible in Chrome, but returns **HTTP 429** to the automated monitor. This documented browser-accessible / automated-access-restricted exception is reported in the link-check workflow.
+- Successful website builds emit Node.js dependency deprecation warnings; no build failure was reported.
+
+### Highlights
+- Catalogue-quality and coverage audit: #67
+- Resource additions and classification improvements: #68, #70, #71, #72
+- Contributor workflow documentation: #76
+- Link-monitoring improvements and verified exception: #78
+- Licensing and maintenance review: #79
+
+## [0.7.0] — 2026-12-05
 
 ### Added
 - Improved accessibility support for keyboard and screen-reader users.
