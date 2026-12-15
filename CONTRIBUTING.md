@@ -4,10 +4,11 @@ Thanks for helping to build the Digital Forensics Resource Directory. Our goal i
 
 ## Choose how to contribute
 
-- **Suggest a resource (no YAML needed):** use the [Suggest a Resource form](https://github.com/mghtymse/digital-forensics-resource-directory/issues/new/choose). A maintainer reviews suggestions and prepares approved catalogue entries.
-- **Submit a resource record:** follow the steps below to add or update a YAML file and propose it through a pull request. This route is suitable if you are comfortable editing files in GitHub.
+- **Suggest a resource (no account required):** use the public [Suggest a Resource form](https://tally.so/r/bZlpX7). Only a resource name, official link and short description are needed; optional details help with the review. Suggestions are reviewed by the directory maintainer before inclusion, and submission does not guarantee publication.
+- **Suggest through GitHub:** use the [GitHub Suggest a Resource issue form](https://github.com/mghtymse/digital-forensics-resource-directory/issues/new?template=resource-suggestion.yml). This option requires a GitHub account, but no YAML editing.
+- **Submit a resource record:** follow the steps below to add or update a YAML file and propose it through a GitHub pull request. This requires a GitHub account and is suitable if you are comfortable editing files.
 
-Both routes require a GitHub account. Check the [published directory](https://mghtymse.github.io/digital-forensics-resource-directory/) for an existing entry first.
+Check the [published directory](https://mghtymse.github.io/digital-forensics-resource-directory/) for an existing entry first. Do not submit case information, sensitive personal data, confidential evidence or other restricted material to any of the suggestion forms. If you choose to provide a contact email in the public form, it should only be used for potential follow-up about your suggestion.
 
 ## Add a resource using a pull request
 
