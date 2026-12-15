@@ -2914,7 +2914,8 @@
     "domains": [
       "macOS Forensics",
       "Filesystem Forensics",
-      "Application Forensics"
+      "Application Forensics",
+      "Browser Forensics"
     ],
     "runs_on": [
       "Windows",
@@ -2927,6 +2928,10 @@
     "artefacts": [
       "Browser History",
       "Browser Cookies",
+      "Browser Extensions",
+      "Browser Sessions",
+      "Browser Bookmarks",
+      "Browser Downloads",
       "SQLite Databases",
       "Application Databases",
       "Filesystem Metadata"
@@ -2935,6 +2940,9 @@
       "APFS",
       "HFS+",
       "Safari",
+      "Chromium",
+      "Chrome",
+      "Firefox",
       "Plist",
       "Artefact Parsing",
       "Forensic Extraction"
