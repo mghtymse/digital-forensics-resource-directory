@@ -30,6 +30,7 @@ jobs:
       # One site rejects automated GitHub-hosted requests with HTTP 429.
       # Check it separately and report an explicit warning; never claim 429 is healthy.
       - name: Check rate-limited Linux reference separately
+        if: ${{ always() }}
         shell: bash
         run: |
           url="https://www.linuxforensics.app/en/artifacts/cheat-sheet"
