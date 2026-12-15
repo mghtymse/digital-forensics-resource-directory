@@ -1,0 +1,10 @@
+# Link checks use conservative retries while continuing to fail on broken URLs.
+# Issue #78: www.linuxforensics.app returned HTTP 429 on two consecutive
+# GitHub-hosted checks (14–15 December 2026), although the page is indexed.
+# Do not globally accept HTTP 429 as a successful response.
+max_retries = 3
+retry_wait_time = 5
+
+[hosts."www.linuxforensics.app"]
+concurrency = 1
+request_interval = "3s"
