@@ -9,8 +9,13 @@ test('the footer links to the directory and its resource suggestion form', async
   await expect(footer.getByRole('link', {name: 'GitHub Repository'})).toHaveAttribute(
     'href', repositoryUrl
   );
-  await expect(footer.getByRole('link', {name: 'Suggest a Resource'})).toHaveAttribute(
-    'href', `${repositoryUrl}/issues/new?template=resource-suggestion.yml`
+  await expect(footer.getByRole('link', {name: 'Suggest a Resource (no login)'})).toHaveAttribute(
+    'href', 'https://tally.so/r/bZlpX7'
+  );
+  // Docusaurus may move navbar items into a responsive hidden menu.
+  // Inspect the configured DOM link rather than requiring it to be visible.
+  await expect(page.locator('.navbar a[href="https://tally.so/r/bZlpX7"]').first()).toHaveAttribute(
+    'href', 'https://tally.so/r/bZlpX7'
   );
   await expect(footer.getByRole('link')).toHaveCount(2);
   await expect(footer).not.toContainText('My Project, Inc.');
