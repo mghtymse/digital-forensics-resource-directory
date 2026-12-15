@@ -1,7 +1,8 @@
-# Link checks use conservative retries while continuing to fail on broken URLs.
-# Issue #78: www.linuxforensics.app returned HTTP 429 on two consecutive
-# GitHub-hosted checks (14–15 December 2026), although the page is indexed.
-# Do not globally accept HTTP 429 as a successful response.
+# Strict link validation for the catalogue, with one explicitly monitored
+# site that has repeatedly returned HTTP 429 from GitHub Actions.
+# Issue #78: https://github.com/mghtymse/digital-forensics-resource-directory/issues/78
+# All other URLs still fail normally on invalid HTTP statuses.
+exclude = ['^https://www\.linuxforensics\.app/en/artifacts/cheat-sheet/?$']
 max_retries = 3
 retry_wait_time = 5
 
