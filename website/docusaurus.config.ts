@@ -8,7 +8,7 @@ const repositoryUrl = 'https://github.com/mghtymse/digital-forensics-resource-di
 // GitHub Issues always requires sign-in. Replace null with the verified public
 // URL of the anonymous suggestion form once it has been created and tested.
 // Until then we continue to label the GitHub route honestly.
-const anonymousSuggestionFormUrl: string | null = null;
+const anonymousSuggestionFormUrl: string | null = 'https://tally.so/r/bZlpX7';
 const githubSuggestionUrl = `${repositoryUrl}/issues/new?template=resource-suggestion.yml`;
 const suggestResourceUrl = anonymousSuggestionFormUrl ?? githubSuggestionUrl;
 const suggestResourceLabel = anonymousSuggestionFormUrl
