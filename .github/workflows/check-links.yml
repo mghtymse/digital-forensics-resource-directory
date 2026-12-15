@@ -26,3 +26,29 @@ jobs:
           fail: true
           failIfEmpty: true
           jobSummary: true
+
+      # One site rejects automated GitHub-hosted requests with HTTP 429.
+      # Check it separately and report an explicit warning; never claim 429 is healthy.
+      - name: Check rate-limited Linux reference separately
+        shell: bash
+        run: |
+          url="https://www.linuxforensics.app/en/artifacts/cheat-sheet"
+          code=$(curl --location --silent --show-error --output /dev/null \
+            --write-out '%{http_code}' --connect-timeout 15 --max-time 45 \
+            --retry 2 --retry-delay 4 "$url") || code="000"
+          echo "### Separately monitored URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: $url" >> "$GITHUB_STEP_SUMMARY"
+          case "$code" in
+            2??|3??)
+              echo "- HTTP $code: accessible from GitHub Actions" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            429)
+              echo "- ⚠️ HTTP 429: site rate-limits GitHub Actions. **Status unverified**, manual browser review required (issue #78)." >> "$GITHUB_STEP_SUMMARY"
+              echo "::warning title=Rate-limited forensic reference::HTTP 429. This URL is not counted as healthy; see issue #78."
+              ;;
+            *)
+              echo "- ❌ HTTP $code: check failed. See issue #78." >> "$GITHUB_STEP_SUMMARY"
+              echo "::error title=Linux forensic reference failed::HTTP $code"
+              exit 1
+              ;;
+          esac
