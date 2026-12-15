@@ -5,6 +5,10 @@
 exclude = ['^https://www\.linuxforensics\.app/en/artifacts/cheat-sheet/?$']
 max_retries = 3
 retry_wait_time = 5
+# Allow slower reference servers more time before declaring a timeout.
+timeout = 45
+# Reduce simultaneous requests to avoid transient congestion.
+max_concurrency = 8
 
 [hosts."www.linuxforensics.app"]
 concurrency = 1
