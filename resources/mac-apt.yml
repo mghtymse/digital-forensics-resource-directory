@@ -13,6 +13,7 @@ domains:
   - macOS Forensics
   - Filesystem Forensics
   - Application Forensics
+  - Browser Forensics
 
 runs_on:
   - Windows
@@ -25,6 +26,10 @@ analyses:
 artefacts:
   - Browser History
   - Browser Cookies
+  - Browser Downloads
+  - Browser Bookmarks
+  - Browser Sessions
+  - Browser Extensions
   - SQLite Databases
   - Application Databases
   - Filesystem Metadata
@@ -33,6 +38,9 @@ keywords:
   - APFS
   - HFS+
   - Safari
+  - Chromium
+  - Chrome
+  - Firefox
   - Plist
   - Artefact Parsing
   - Forensic Extraction
