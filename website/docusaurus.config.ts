@@ -5,7 +5,15 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const repositoryUrl = 'https://github.com/mghtymse/digital-forensics-resource-directory';
-// GitHub Issues always requires sign-in. Replace null with the verified public\n// URL of the anonymous suggestion form once it has been created and tested.\n// Until then we continue to label the GitHub route honestly.\nconst anonymousSuggestionFormUrl: string | null = null;\nconst githubSuggestionUrl = `${repositoryUrl}/issues/new?template=resource-suggestion.yml`;\nconst suggestResourceUrl = anonymousSuggestionFormUrl ?? githubSuggestionUrl;\nconst suggestResourceLabel = anonymousSuggestionFormUrl\n  ? 'Suggest a Resource (no login)'\n  : 'Suggest a Resource (GitHub login)';
+// GitHub Issues always requires sign-in. Replace null with the verified public
+// URL of the anonymous suggestion form once it has been created and tested.
+// Until then we continue to label the GitHub route honestly.
+const anonymousSuggestionFormUrl: string | null = null;
+const githubSuggestionUrl = `${repositoryUrl}/issues/new?template=resource-suggestion.yml`;
+const suggestResourceUrl = anonymousSuggestionFormUrl ?? githubSuggestionUrl;
+const suggestResourceLabel = anonymousSuggestionFormUrl
+  ? 'Suggest a Resource (no login)'
+  : 'Suggest a Resource (GitHub login)';
 
 const config: Config = {
   title: 'Digital Forensics Resource Directory',
