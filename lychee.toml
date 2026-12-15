@@ -2,6 +2,17 @@
 # Issue #78: www.linuxforensics.app returned HTTP 429 on two consecutive
 # GitHub-hosted checks (14–15 December 2026), although the page is indexed.
 # Do not globally accept HTTP 429 as a successful response.
+# Explicitly monitored below by the dedicated workflow step rather than
+# marked as healthy: CI received repeat HTTP 429 responses for this one URL.
+# Every other URL remains subject to Lychee's normal strict failure behavior.
+exclude = ['^https://www\.linuxforensics\.app/en/artifacts/cheat-sheet/?
+retry_wait_time = 5
+
+[hosts."www.linuxforensics.app"]
+concurrency = 1
+request_interval = "3s"
+]
+
 max_retries = 3
 retry_wait_time = 5
 
