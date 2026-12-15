@@ -12,7 +12,7 @@ test('the footer links to the directory and its resource suggestion form', async
   await expect(footer.getByRole('link', {name: 'Suggest a Resource (no login)'})).toHaveAttribute(
     'href', 'https://tally.so/r/bZlpX7'
   );
-  await expect(page.getByRole('navigation', {name: 'Main'}).getByRole('link', {name: 'Suggest a Resource (no login)'})).toHaveAttribute(
+  await expect(page.locator('.navbar').getByRole('link', {name: 'Suggest a Resource (no login)'})).toHaveAttribute(
     'href', 'https://tally.so/r/bZlpX7'
   );
   await expect(footer.getByRole('link')).toHaveCount(2);
