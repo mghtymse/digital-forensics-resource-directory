@@ -22,7 +22,7 @@ jobs:
       - name: Check resource links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress 'resources/**/*.yml'
+          args: --config lychee.toml --verbose --no-progress 'resources/**/*.yml'
           fail: true
           failIfEmpty: true
           jobSummary: true
