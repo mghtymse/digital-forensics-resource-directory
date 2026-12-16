@@ -148,6 +148,9 @@ artefacts:
   - KnowledgeC Database
   - Most Recently Used (MRU)
   - Launch Agents / Daemons
+  # Linux and Unix user activity
+  - Systemd Journal
+  - Shell History
   # Filesystems and storage
   - Master File Table (MFT)
   - USN Journal
