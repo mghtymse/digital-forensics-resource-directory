@@ -151,6 +151,8 @@ artefacts:
   # Linux and Unix user activity
   - Systemd Journal
   - Shell History
+  - Cron Jobs
+  - Systemd Units
   # Filesystems and storage
   - Master File Table (MFT)
   - USN Journal
