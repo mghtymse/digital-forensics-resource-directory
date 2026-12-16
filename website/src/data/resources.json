@@ -686,6 +686,104 @@
     "id": "blue-team-labs-online"
   },
   {
+    "name": "Browser Reviewer",
+    "type": [
+      "Tool"
+    ],
+    "description": "Portable Windows browser-forensics examination tool for Firefox-family and Chromium-based browser profiles, providing searches, timelines, annotation and HTML/PDF reporting for history, downloads, cookies, cache, sessions, extensions, web storage and saved-login metadata. Parsing support varies by browser and version.",
+    "website": "https://github.com/gustavoparedes/Browser-Reviewer",
+    "repository": "https://github.com/gustavoparedes/Browser-Reviewer",
+    "author": "Gustavo Paredes",
+    "domains": [
+      "Browser Forensics",
+      "Application Forensics",
+      "Timeline Analysis"
+    ],
+    "runs_on": [
+      "Windows"
+    ],
+    "analyses": [
+      "Windows"
+    ],
+    "artefacts": [
+      "Browser History",
+      "Browser Downloads",
+      "Browser Bookmarks",
+      "Browser Cookies",
+      "Browser Cache",
+      "Browser Sessions",
+      "Browser Extensions",
+      "Autofill Data",
+      "Web Storage",
+      "IndexedDB",
+      "Saved Credentials"
+    ],
+    "keywords": [
+      "Firefox",
+      "Chromium",
+      "Google Chrome",
+      "Microsoft Edge",
+      "Browser Profiles",
+      "Browser Timeline",
+      "Saved Login Metadata",
+      "Session Storage",
+      "Forensic Triage"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": true
+    },
+    "open_source": true,
+    "licence": "GPL-3.0",
+    "status": "Active",
+    "last_verified": "2026-12-16",
+    "id": "browser-reviewer"
+  },
+  {
+    "name": "BrowsingHistoryView",
+    "type": [
+      "Tool"
+    ],
+    "description": "Portable Windows freeware utility from NirSoft for reviewing and exporting browsing history across supported Firefox, Chrome/Chromium, Edge, Internet Explorer and other browser profiles. Can read selected history files, user-profile folders and accessible shadow copies; not a full browser cache or session parser.",
+    "website": "https://www.nirsoft.net/utils/browsing_history_view.html",
+    "repository": "",
+    "author": "Nir Sofer / NirSoft",
+    "domains": [
+      "Browser Forensics",
+      "Windows Forensics",
+      "Timeline Analysis"
+    ],
+    "runs_on": [
+      "Windows"
+    ],
+    "analyses": [
+      "Windows"
+    ],
+    "artefacts": [
+      "Browser History"
+    ],
+    "keywords": [
+      "Firefox",
+      "Google Chrome",
+      "Microsoft Edge",
+      "Chromium",
+      "Safari",
+      "Browser Profiles",
+      "Volume Shadow Copies",
+      "CSV Export",
+      "History Triage"
+    ],
+    "pricing": {
+      "model": "Free",
+      "commercial_use": null
+    },
+    "open_source": false,
+    "licence": "NirSoft freeware (redistribution restrictions)",
+    "status": "Active",
+    "last_verified": "2026-12-16",
+    "id": "browsinghistoryview"
+  },
+  {
     "name": "bulk_extractor",
     "type": [
       "Tool"
