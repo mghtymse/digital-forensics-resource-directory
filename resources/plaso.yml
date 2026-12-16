@@ -30,6 +30,8 @@ artefacts:
   - Browser History
   - SQLite Databases
   - File Metadata
+  - Systemd Journal
+  - Shell History
 
 keywords:
   - Timeline
@@ -37,6 +39,10 @@ keywords:
   - Correlation
   - Event Reconstruction
   - log2timeline
+  - systemd_journal
+  - bash_history
+  - zsh_extended_history
+  - utmp
 
 pricing:
   model: Free
