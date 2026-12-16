@@ -53,5 +53,5 @@ test('saved credentials filter includes tools documenting saved-login artefacts'
 
   await page.getByRole('link', {name: 'Hindsight', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'Hindsight', exact: true, level: 1})).toBeVisible();
-  await expect(page.getByText('Saved Credentials', {exact: true}).first()).toBeVisible();
+  await expect(page.getByRole('link', {name: /Saved Credentials/})).toBeVisible();
 });
