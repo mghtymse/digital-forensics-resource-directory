@@ -2935,6 +2935,8 @@
     ],
     "artefacts": [
       "Authentication Logs",
+      "Systemd Journal",
+      "Shell History",
       "Application Logs",
       "Configuration Files",
       "Filesystem Metadata",
@@ -3891,14 +3893,20 @@
       "Windows Registry",
       "Browser History",
       "SQLite Databases",
-      "File Metadata"
+      "File Metadata",
+      "Systemd Journal",
+      "Shell History"
     ],
     "keywords": [
       "Timeline",
       "Super Timeline",
       "Correlation",
       "Event Reconstruction",
-      "log2timeline"
+      "log2timeline",
+      "systemd_journal",
+      "bash_history",
+      "zsh_extended_history",
+      "utmp"
     ],
     "pricing": {
       "model": "Free",
@@ -3983,6 +3991,7 @@
     ],
     "artefacts": [
       "Authentication Logs",
+      "Systemd Journal",
       "Application Logs",
       "SQLite Databases"
     ],
