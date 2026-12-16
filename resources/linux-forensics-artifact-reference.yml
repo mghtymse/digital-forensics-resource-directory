@@ -16,6 +16,8 @@ analyses:
   - Linux
 artefacts:
   - Authentication Logs
+  - Systemd Journal
+  - Shell History
   - Application Logs
   - Configuration Files
   - Filesystem Metadata
