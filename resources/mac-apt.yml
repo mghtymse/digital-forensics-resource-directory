@@ -33,6 +33,9 @@ artefacts:
   - SQLite Databases
   - Application Databases
   - Filesystem Metadata
+  - Launch Agents / Daemons
+  - Property Lists (Plists)
+  - Configuration Files
 
 keywords:
   - APFS
@@ -44,6 +47,15 @@ keywords:
   - Plist
   - Artefact Parsing
   - Forensic Extraction
+  - AUTOSTART
+  - LaunchAgents
+  - LaunchDaemons
+  - Login Items
+  - FSEvents
+  - Quarantine Events
+  - TCC
+  - Spotlight
+  - UnifiedLogExport (export only, not parsing)
 
 pricing:
   model: Free
