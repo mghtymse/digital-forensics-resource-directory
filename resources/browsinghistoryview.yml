@@ -1,0 +1,34 @@
+name: BrowsingHistoryView
+type:
+  - Tool
+description: "Portable Windows freeware utility from NirSoft for reviewing and exporting browsing history across supported Firefox, Chrome/Chromium, Edge, Internet Explorer and other browser profiles. Can read selected history files, user-profile folders and accessible shadow copies; not a full browser cache or session parser."
+website: https://www.nirsoft.net/utils/browsing_history_view.html
+repository: ""
+author: "Nir Sofer / NirSoft"
+domains:
+  - Browser Forensics
+  - Windows Forensics
+  - Timeline Analysis
+runs_on:
+  - Windows
+analyses:
+  - Windows
+artefacts:
+  - Browser History
+keywords:
+  - Firefox
+  - Google Chrome
+  - Microsoft Edge
+  - Chromium
+  - Safari
+  - Browser Profiles
+  - Volume Shadow Copies
+  - CSV Export
+  - History Triage
+pricing:
+  model: Free
+  commercial_use: null
+open_source: false
+licence: "NirSoft freeware (redistribution restrictions)"
+status: Active
+last_verified: "2026-12-16"
