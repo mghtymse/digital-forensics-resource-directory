@@ -29,6 +29,8 @@ analyses:
 artefacts:
   - Windows Registry
   - Windows Event Logs
+  - Cron Jobs
+  - Systemd Units
 
 keywords:
   - Endpoint Collection
@@ -36,6 +38,9 @@ keywords:
   - Live Response
   - VQL
   - Triage
+  - Linux.Sys.Crontab
+  - Linux.Sys.Services
+  - systemctl (live service enumeration)
 
 pricing:
   model: Free
