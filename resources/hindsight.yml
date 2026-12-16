@@ -27,6 +27,7 @@ artefacts:
   - Browser Cache
   - Browser Bookmarks
   - Autofill Data
+  - Saved Credentials
   - Browser Extensions
   - Web Storage
   - IndexedDB
