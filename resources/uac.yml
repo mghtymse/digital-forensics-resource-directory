@@ -30,6 +30,8 @@ artefacts:
   - Configuration Files
   - Application Logs
   - Filesystem Metadata
+  - Cron Jobs
+  - Systemd Units
 
 keywords:
   - Forensic Acquisition
@@ -38,6 +40,8 @@ keywords:
   - Unix
   - Order of Volatility
   - Incident Response
+  - Job Scheduler Collection
+  - Systemd Unit Collection
 
 pricing:
   model: Free
