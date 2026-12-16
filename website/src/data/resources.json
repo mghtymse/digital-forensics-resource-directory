@@ -3033,7 +3033,10 @@
       "Browser Downloads",
       "SQLite Databases",
       "Application Databases",
-      "Filesystem Metadata"
+      "Filesystem Metadata",
+      "Launch Agents / Daemons",
+      "Property Lists (Plists)",
+      "Configuration Files"
     ],
     "keywords": [
       "APFS",
@@ -3044,7 +3047,16 @@
       "Firefox",
       "Plist",
       "Artefact Parsing",
-      "Forensic Extraction"
+      "Forensic Extraction",
+      "AUTOSTART",
+      "LaunchAgents",
+      "LaunchDaemons",
+      "Login Items",
+      "FSEvents",
+      "Quarantine Events",
+      "TCC",
+      "Spotlight",
+      "UnifiedLogExport (export only, not parsing)"
     ],
     "pricing": {
       "model": "Free",
