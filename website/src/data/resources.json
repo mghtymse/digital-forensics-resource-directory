@@ -2940,7 +2940,9 @@
       "Application Logs",
       "Configuration Files",
       "Filesystem Metadata",
-      "File Metadata"
+      "File Metadata",
+      "Cron Jobs",
+      "Systemd Units"
     ],
     "keywords": [
       "Linux Artefacts",
@@ -2955,7 +2957,11 @@
       "XFS",
       "Debian",
       "Ubuntu",
-      "RHEL"
+      "RHEL",
+      "Cron",
+      "Anacron",
+      "Systemd Timers",
+      "Systemd Services"
     ],
     "pricing": {
       "model": "Free",
@@ -4846,7 +4852,9 @@
     "artefacts": [
       "Configuration Files",
       "Application Logs",
-      "Filesystem Metadata"
+      "Filesystem Metadata",
+      "Cron Jobs",
+      "Systemd Units"
     ],
     "keywords": [
       "Forensic Acquisition",
@@ -4854,7 +4862,9 @@
       "Artefact Collection",
       "Unix",
       "Order of Volatility",
-      "Incident Response"
+      "Incident Response",
+      "Job Scheduler Collection",
+      "Systemd Unit Collection"
     ],
     "pricing": {
       "model": "Free",
@@ -4894,14 +4904,19 @@
     ],
     "artefacts": [
       "Windows Registry",
-      "Windows Event Logs"
+      "Windows Event Logs",
+      "Cron Jobs",
+      "Systemd Units"
     ],
     "keywords": [
       "Endpoint Collection",
       "Endpoint Monitoring",
       "Live Response",
       "VQL",
-      "Triage"
+      "Triage",
+      "Linux.Sys.Crontab",
+      "Linux.Sys.Services",
+      "systemctl (live service enumeration)"
     ],
     "pricing": {
       "model": "Free",

@@ -18,6 +18,8 @@ artefacts:
   - Authentication Logs
   - Systemd Journal
   - Shell History
+  - Cron Jobs
+  - Systemd Units
   - Application Logs
   - Configuration Files
   - Filesystem Metadata
@@ -31,6 +33,10 @@ keywords:
   - SSH
   - auditd
   - Persistence
+  - Cron
+  - Anacron
+  - Systemd Timers
+  - Systemd Services
   - ext4
   - XFS
   - Debian
