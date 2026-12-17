@@ -20,7 +20,7 @@ class Dftt6CheckerTests(unittest.TestCase):
             self.assertFalse(report["image"]["matches_author_md5"])
             self.assertEqual(report["recovery"]["status"], "not_tested")
 
-    def test_known_bad_hash_does_not_count_as_correct_recovery(self):
+    def test_deleted_prefix_name_and_matching_hash(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             image = root / "image.dd"
