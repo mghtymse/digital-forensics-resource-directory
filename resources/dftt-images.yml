@@ -1,9 +1,11 @@
 name: Digital Forensics Tool Testing Images (DFTT)
 type: [Sample Evidence]
 description: >
-  Collection of documented forensic test images designed
-  to evaluate acquisition and analysis tools using controlled
-  filesystem, partition, memory and file recovery test cases.
+  Brian Carrier's collection of small forensic tool-testing images covering
+  partition interpretation, FAT/NTFS/EXT3 search and recovery, file carving
+  and a historical memory test. Consult each test's instructions and linked
+  results for expected outcomes; these 2003-2010 cases do not establish
+  current operating-system or tool-version support.
 website: https://dftt.sourceforge.net/
 repository: ""
 author: Brian Carrier and contributors
