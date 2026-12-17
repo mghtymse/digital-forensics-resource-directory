@@ -5,9 +5,10 @@ type:
   - Sample Evidence
 
 description: >
-  Multi-week simulated corporate investigation scenario with disk images,
-  memory images, and network packet captures. Suitable for digital forensics
-  training, tool testing, and research.
+  Multi-week simulated corporate investigation (2009) with disk images,
+  daily memory acquisitions and network packet captures for training and
+  research. Instructor materials, hash sets and answer keys are encrypted;
+  public access to evidence does not imply access to authoritative solutions.
 
 website: https://digitalcorpora.org/corpora/scenarios/m57-patents-scenario/
 repository: ""
