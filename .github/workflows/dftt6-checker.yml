@@ -1,0 +1,30 @@
+name: DFTT Pilot Checker Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dftt6_check.py'
+      - 'scripts/test_dftt6_check.py'
+      - '.github/workflows/dftt6-checker.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/dftt6_check.py'
+      - 'scripts/test_dftt6_check.py'
+      - '.github/workflows/dftt6-checker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run synthetic checker unit tests
+        run: python -m unittest discover -s scripts -p 'test_dftt6_check.py' -v
