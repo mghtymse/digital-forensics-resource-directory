@@ -3,7 +3,7 @@ name: NIST CFReDS
 type:
   - Directory / Index
 
-description: "Portal providing access to documented digital forensic reference datasets for forensic tool testing, practitioner training, research and proficiency testing."
+description: "NIST portal indexing forensic reference images and scenarios for tool testing, equipment checks, research, training and proficiency exercises. Documentation and expected results vary by individual dataset; verify the scenario-specific test specification rather than assuming universal ground truth."
 
 website: https://cfreds.nist.gov/
 repository: ""
