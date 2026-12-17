@@ -1247,7 +1247,7 @@
       "Sample Evidence",
       "Website"
     ],
-    "description": "Collection of forensic datasets for education, research and tool testing, including disk images, memory dumps, packet captures, mobile device evidence and realistic investigative scenarios.",
+    "description": "Collection of forensic datasets for education, research and tool testing, including disk images, memory dumps, packet captures, mobile evidence and investigative scenarios. Documentation, activity provenance, access to answer keys and suitability for validation differ by individual corpus.",
     "website": "https://digitalcorpora.org/",
     "repository": "",
     "author": "Digital Corpora project (Simson Garfinkel and contributors)",
@@ -1337,7 +1337,7 @@
     "type": [
       "Sample Evidence"
     ],
-    "description": "Collection of documented forensic test images designed to evaluate acquisition and analysis tools using controlled filesystem, partition, memory and file recovery test cases.\n",
+    "description": "Brian Carrier's collection of small forensic tool-testing images covering partition interpretation, FAT/NTFS/EXT3 search and recovery, file carving and a historical memory test. Consult each test's instructions and linked results for expected outcomes; these 2003-2010 cases do not establish current operating-system or tool-version support.\n",
     "website": "https://dftt.sourceforge.net/",
     "repository": "",
     "author": "Brian Carrier and contributors",
@@ -2978,7 +2978,7 @@
     "type": [
       "Sample Evidence"
     ],
-    "description": "Multi-week simulated corporate investigation scenario with disk images, memory images, and network packet captures. Suitable for digital forensics training, tool testing, and research.\n",
+    "description": "Multi-week simulated corporate investigation (2009) with disk images, daily memory acquisitions and network packet captures for training and research. Instructor materials, hash sets and answer keys are encrypted; public access to evidence does not imply access to authoritative solutions.\n",
     "website": "https://digitalcorpora.org/corpora/scenarios/m57-patents-scenario/",
     "repository": "",
     "author": "Digital Corpora",
@@ -3593,7 +3593,7 @@
     "type": [
       "Directory / Index"
     ],
-    "description": "Portal providing access to documented digital forensic reference datasets for forensic tool testing, practitioner training, research and proficiency testing.",
+    "description": "NIST portal indexing forensic reference images and scenarios for tool testing, equipment checks, research, training and proficiency exercises. Documentation and expected results vary by individual dataset; verify the scenario-specific test specification rather than assuming universal ground truth.",
     "website": "https://cfreds.nist.gov/",
     "repository": "",
     "author": "National Institute of Standards and Technology (NIST)",
