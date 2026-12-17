@@ -5,7 +5,7 @@ type:
   - Sample Evidence
   - Website
 
-description: "Collection of forensic datasets for education, research and tool testing, including disk images, memory dumps, packet captures, mobile device evidence and realistic investigative scenarios."
+description: "Collection of forensic datasets for education, research and tool testing, including disk images, memory dumps, packet captures, mobile evidence and investigative scenarios. Documentation, activity provenance, access to answer keys and suitability for validation differ by individual corpus."
 
 website: https://digitalcorpora.org/
 repository: ""
