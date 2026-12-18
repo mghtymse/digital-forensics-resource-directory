@@ -1,6 +1,6 @@
 # DFTT #6: FAT Undelete Pilot (read-only comparison)
 
-**Status: Protocol and comparison script only. Not a completed tool-validation study.**
+**Status: Pilot procedure and comparator, with an examiner-observed two-tool exercise.** See the [TestDisk 7.3-WIP / TSK 4.14.0 case study](dftt6-cross-tool-case-study.md) for results, recorded provenance gaps and limitations. The case study does **not** establish independently reconstructed ground truth or general tool validation.
 
 Authoritative test image, layout and expected MD5 hashes: https://dftt.sourceforge.net/test6/index.html (Brian Carrier, 2004). The page links a GPL-licensed ZIP containing a **raw FAT partition image**, not a partitioned whole-disk image. Never replace a failed image hash with another sample silently.
 
